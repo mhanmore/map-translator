@@ -1,0 +1,76 @@
+schema_version: 1
+status: provisional_candidate_rules_only
+evidence_state: documented_and_bounded_os_observed; semantic_unverified
+source_dataset: OS Open Zoomstack MVT
+target_schema: OpenMapTiles
+notes:
+  - These records are research hypotheses, not executable production rules.
+  - Preserve original source geometry and attributes for inspection; do not synthesise absent attributes.
+  - Bounded OS MVT observations support the source layer and geometry names; semantic meaning and target compatibility still require Phase 2 validation.
+rules:
+  - id: building_geometry_candidate
+    source_layer: buildings
+    source_geometry: polygon_observed
+    source_predicate: present
+    target_layer: building
+    target_geometry: polygon
+    transformation: copy_geometry_only
+    target_fields: {}
+    status: candidate
+    lossiness: 3D and building-use attributes unavailable in documented OS MVT schema
+    test_case: G05
+  - id: woodland_landcover_candidate
+    source_layer: woodland
+    source_geometry: polygon_observed
+    source_predicate: present
+    target_layer: landcover
+    target_geometry: polygon
+    transformation: classify_if_semantically_confirmed
+    target_fields: {class: wood}
+    status: candidate
+    lossiness: Other landcover subclasses and zoom coverage unknown
+    test_case: G08
+  - id: surface_water_candidate
+    source_layer: surfacewater
+    source_geometry: polygon_observed
+    source_predicate: present
+    target_layer: water
+    target_geometry: polygon
+    transformation: copy_geometry_if_semantically_confirmed
+    target_fields: {}
+    status: candidate
+    lossiness: Water class, tunnel state and generalisation unknown
+    test_case: G08
+  - id: sea_water_candidate
+    source_layer: sea
+    source_geometry: polygon_observed
+    source_predicate: present
+    target_layer: water
+    target_geometry: polygon
+    transformation: copy_geometry_if_semantically_confirmed
+    target_fields: {}
+    status: candidate
+    lossiness: Coastal clipping, class and generalisation unknown
+    test_case: G08
+  - id: urban_landuse_candidate
+    source_layer: urban_areas
+    source_geometry: polygon_observed
+    source_predicate: no_residential_distinction_observed
+    target_layer: landuse
+    target_geometry: polygon
+    transformation: blocked_until_residential_source_evidence_exists
+    target_fields: {class: residential}
+    status: blocked_missing_data
+    lossiness: Urban area may contain non-residential uses; sampled layer had no type field
+    test_case: G07
+  - id: public_park_candidate
+    source_layer: greenspaces
+    source_geometry: polygon_observed
+    source_predicate: {type: Public Park Or Garden}
+    target_layer: park
+    target_geometry: polygon
+    transformation: classify_if_semantically_confirmed
+    target_fields: {}
+    status: candidate
+    lossiness: Target park boundaries, rank and zoom behaviour unverified
+    test_case: G08

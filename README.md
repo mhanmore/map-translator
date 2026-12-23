@@ -6,7 +6,7 @@ Establish semantic and geometric equivalence between heterogeneous vector-map da
 
 The aim is dataset-independent cartography: reuse a style while changing the underlying tile provider. Initial validation will use publicly available datasets and representative geographical samples within their shared coverage. Potential consumers include MapLibre applications and tile services, with GIS integration as an optional interoperability test. The project is independent of any specific deployment, site or end-use application.
 
-**Status:** research and specification. Neither compatibility nor conversion has yet been proven.
+**Status:** Phase 1 specification and bounded OS MVT inventory available. Neither compatibility nor conversion has yet been proven.
 
 ## Approach
 
@@ -42,6 +42,8 @@ The architecture decision will be based on Phase 1 evidence; simple relabelling 
 An evidence-backed mapping specification, style dependency audit, licensing register, source/sample manifest, technical architecture decision, and repeatable design for Phase 2 spatial matching. Phase 1 is **not** a production translator.
 
 Read the full [Phase 1 proposal](docs/phase-1-proposal.md).
+
+Current Phase 1 outputs: [findings and evidence gates](docs/phase-1-findings.md), [pinned sources and licences](research/sources.yml), [style dependency audit](research/style-audit.md), [candidate crosswalk](research/crosswalk.csv), [sample manifest](samples/manifest.yml), [Phase 2 matching design](docs/phase-2-matching-design.md) and [architecture decision](docs/architecture-decision.md). The crosswalk is provisional; observed and unverified evidence are labelled separately.
 
 ## Public repository policy
 

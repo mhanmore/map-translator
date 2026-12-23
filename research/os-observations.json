@@ -1,0 +1,565 @@
+{
+  "dataset": "OS Open Zoomstack vector tiles (MBTiles)",
+  "evidence_status": "documented_and_bounded_observed_sample; no_cross_dataset_matching",
+  "retrieved_utc": "2026-12-23",
+  "documentation": {
+    "technical_specification": "https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification",
+    "mvt_schema": "https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/vector-tiles-schema",
+    "getting_started": "https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-getting-started-guide/zoomstack-vector-tiles"
+  },
+  "documented_format": {
+    "container": "MBTiles",
+    "tile_format": "Mapbox Vector Tile",
+    "projection": "EPSG:3857",
+    "coverage": "Great Britain (England, Wales and Scotland)",
+    "approximate_file_size_gb": 2.6,
+    "mvt_layer_count": 18,
+    "gpkg_layer_count": 21,
+    "note": "The published technical specification says MVT and GeoPackage schemas differ; their layers must not be conflated."
+  },
+  "documented_mvt_layers": {
+    "airports": {
+      "fields": [
+        "name"
+      ],
+      "first_documented_zoom": 10
+    },
+    "boundaries": {
+      "fields": [
+        "type"
+      ],
+      "classes": [
+        "National"
+      ],
+      "first_documented_zoom": 5
+    },
+    "buildings": {
+      "fields": [
+        "uuid"
+      ],
+      "first_documented_zoom": 11
+    },
+    "Contours": {
+      "fields": [
+        "type",
+        "value"
+      ],
+      "classes": [
+        "normal",
+        "index"
+      ],
+      "first_documented_zoom": 9
+    },
+    "etl": {
+      "fields": [],
+      "first_documented_zoom": 11
+    },
+    "foreshore": {
+      "fields": [],
+      "first_documented_zoom": 8
+    },
+    "greenspaces": {
+      "fields": [
+        "type"
+      ],
+      "classes": [
+        "Allotments Or Community Growing Spaces",
+        "Bowling green",
+        "Cemetry",
+        "Golf Course",
+        "Other Sports Facility",
+        "Play Space",
+        "Playing Field",
+        "Public Park or Garden",
+        "Religious Grounds",
+        "Tennis Court"
+      ],
+      "first_documented_zoom": 10
+    },
+    "names": {
+      "fields": [
+        "type",
+        "name1",
+        "name1language",
+        "name2",
+        "name2language"
+      ],
+      "classes": [
+        "Country",
+        "Capital",
+        "National Park",
+        "City",
+        "Town",
+        "Village",
+        "Hamlet",
+        "Small Settlements",
+        "Suburban Area",
+        "Woodland",
+        "Landform",
+        "Landcover",
+        "Water",
+        "Greenspace",
+        "Sites",
+        "Motorway Junctions"
+      ],
+      "first_documented_zoom": 5
+    },
+    "national_parks": {
+      "fields": [],
+      "first_documented_zoom": 5
+    },
+    "railwaystations": {
+      "fields": [
+        "type",
+        "name"
+      ],
+      "classes": [
+        "Light Rapid Transit Station",
+        "Light Rapid Transit Station And London Underground Station",
+        "Light Rapid Transit Station And Railway Station",
+        "London Underground Station",
+        "Railway Station",
+        "Railway Station And London Underground Station"
+      ],
+      "first_documented_zoom": 12
+    },
+    "rail": {
+      "fields": [
+        "type"
+      ],
+      "classes": [
+        "Multi Track",
+        "Single Track",
+        "Narrow Gauge",
+        "Tunnel"
+      ],
+      "first_documented_zoom": 10
+    },
+    "roads": {
+      "fields": [
+        "type",
+        "name",
+        "number",
+        "level"
+      ],
+      "classes": [
+        "Motorway",
+        "Primary",
+        "A Road",
+        "B Road",
+        "Guided Busway",
+        "Minor",
+        "Local",
+        "Restricted",
+        "Tunnels"
+      ],
+      "first_documented_zoom": 5
+    },
+    "sea": {
+      "fields": [],
+      "first_documented_zoom": 0
+    },
+    "sites": {
+      "fields": [
+        "type"
+      ],
+      "classes": [
+        "Air Transport",
+        "Education",
+        "Medical Care",
+        "Road Transport",
+        "Water Transport"
+      ],
+      "first_documented_zoom": 11
+    },
+    "surfacewater": {
+      "fields": [],
+      "first_documented_zoom": 6
+    },
+    "urban_areas": {
+      "fields": [
+        "type"
+      ],
+      "first_documented_zoom": 5,
+      "last_documented_zoom": 10
+    },
+    "waterlines": {
+      "fields": [
+        "type"
+      ],
+      "classes": [
+        "National",
+        "Regional",
+        "District",
+        "Local",
+        "MHW",
+        "MLW"
+      ],
+      "first_documented_zoom": 8
+    },
+    "woodland": {
+      "fields": [],
+      "first_documented_zoom": 6
+    }
+  },
+  "actual_os_mvt": {
+    "access_status": "downloaded_official_2026-12_release_locally_not_version_controlled",
+    "source_release": "2026-12",
+    "file_size_bytes": 2860400640,
+    "sha256": "d5e96371cbcaf68db1cd2cfe1b98f2f1da67edbe2b104b08ef16896629c79308",
+    "sample_tile_count": 18,
+    "selection": "18 unique fixed XYZ tiles at zooms 6, 10 and 14 across seven sample areas; see os-sample-inventory.json",
+    "native_zoom_range": [
+      0,
+      14
+    ],
+    "mbtiles_format": "pbf",
+    "observed_compression": [
+      "gzip"
+    ],
+    "observed_mvt_layers": {
+      "airports": {
+        "feature_count": 2,
+        "geometry_kinds": {
+          "Point": 2
+        },
+        "property_keys": [
+          "name"
+        ],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 2
+        }
+      },
+      "boundaries": {
+        "feature_count": 35,
+        "geometry_kinds": {
+          "LineString": 35
+        },
+        "property_keys": [
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "National": 35
+          }
+        },
+        "zoom_counts": {
+          "10": 3,
+          "6": 32
+        }
+      },
+      "buildings": {
+        "feature_count": 5282,
+        "geometry_kinds": {
+          "Polygon": 5282
+        },
+        "property_keys": [
+          "uuid"
+        ],
+        "classification_values": {},
+        "zoom_counts": {
+          "14": 5282
+        }
+      },
+      "contours": {
+        "feature_count": 1912,
+        "geometry_kinds": {
+          "LineString": 1912
+        },
+        "property_keys": [
+          "height",
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Index": 1801,
+            "Normal": 111
+          }
+        },
+        "zoom_counts": {
+          "10": 1772,
+          "14": 140
+        }
+      },
+      "etl": {
+        "feature_count": 1,
+        "geometry_kinds": {
+          "LineString": 1
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "14": 1
+        }
+      },
+      "foreshore": {
+        "feature_count": 271,
+        "geometry_kinds": {
+          "Polygon": 271
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 261,
+          "14": 10
+        }
+      },
+      "greenspaces": {
+        "feature_count": 8554,
+        "geometry_kinds": {
+          "Polygon": 8554
+        },
+        "property_keys": [
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Allotments Or Community Growing Spaces": 765,
+            "Bowling Green": 450,
+            "Cemetery": 266,
+            "Golf Course": 165,
+            "Other Sports Facility": 961,
+            "Play Space": 1041,
+            "Playing Field": 1109,
+            "Public Park Or Garden": 2148,
+            "Religious Grounds": 1135,
+            "Tennis Court": 514
+          }
+        },
+        "zoom_counts": {
+          "10": 8405,
+          "14": 149
+        }
+      },
+      "names": {
+        "feature_count": 1565,
+        "geometry_kinds": {
+          "Point": 1565
+        },
+        "property_keys": [
+          "name1",
+          "name1language",
+          "name2",
+          "name2language",
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Capital": 4,
+            "City": 77,
+            "Country": 2,
+            "Greenspace": 113,
+            "Hamlet": 240,
+            "Landform": 3,
+            "National Park": 13,
+            "Sites": 73,
+            "Small Settlements": 6,
+            "Suburban Area": 632,
+            "Town": 41,
+            "Village": 350,
+            "Water": 6,
+            "Woodland": 5
+          }
+        },
+        "zoom_counts": {
+          "10": 1263,
+          "14": 216,
+          "6": 86
+        }
+      },
+      "national_parks": {
+        "feature_count": 24,
+        "geometry_kinds": {
+          "Polygon": 24
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 1,
+          "14": 1,
+          "6": 22
+        }
+      },
+      "rail": {
+        "feature_count": 10483,
+        "geometry_kinds": {
+          "LineString": 10483
+        },
+        "property_keys": [
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Multi Track": 7258,
+            "Narrow Gauge": 13,
+            "Single Track": 2491,
+            "Tunnel": 721
+          }
+        },
+        "zoom_counts": {
+          "10": 10308,
+          "14": 175
+        }
+      },
+      "railwaystations": {
+        "feature_count": 9,
+        "geometry_kinds": {
+          "Point": 9
+        },
+        "property_keys": [
+          "name",
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Light Rapid Transit Station": 1,
+            "London Underground Station": 5,
+            "Railway Station": 2,
+            "Railway Station And London Underground Station": 1
+          }
+        },
+        "zoom_counts": {
+          "14": 9
+        }
+      },
+      "roads": {
+        "feature_count": 130232,
+        "geometry_kinds": {
+          "LineString": 130232
+        },
+        "property_keys": [
+          "level",
+          "name",
+          "number",
+          "type"
+        ],
+        "classification_values": {
+          "level": {
+            "0": 126192,
+            "1": 3867,
+            "2": 5
+          },
+          "type": {
+            "A Road": 17651,
+            "B Road": 8886,
+            "Guided Busway": 111,
+            "Local": 1249,
+            "Minor": 197,
+            "Motorway": 12294,
+            "Primary": 89315,
+            "Restricted": 361,
+            "Tunnels": 168
+          }
+        },
+        "zoom_counts": {
+          "10": 36548,
+          "14": 2290,
+          "6": 91394
+        }
+      },
+      "sea": {
+        "feature_count": 617,
+        "geometry_kinds": {
+          "Polygon": 617
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 265,
+          "14": 5,
+          "6": 347
+        }
+      },
+      "sites": {
+        "feature_count": 90,
+        "geometry_kinds": {
+          "Polygon": 90
+        },
+        "property_keys": [
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "Education": 82,
+            "Medical Care": 8
+          }
+        },
+        "zoom_counts": {
+          "14": 90
+        }
+      },
+      "surfacewater": {
+        "feature_count": 448,
+        "geometry_kinds": {
+          "Polygon": 448
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 172,
+          "14": 58,
+          "6": 218
+        }
+      },
+      "urban_areas": {
+        "feature_count": 809,
+        "geometry_kinds": {
+          "Polygon": 809
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 144,
+          "6": 665
+        }
+      },
+      "waterlines": {
+        "feature_count": 3817,
+        "geometry_kinds": {
+          "LineString": 3817
+        },
+        "property_keys": [
+          "type"
+        ],
+        "classification_values": {
+          "type": {
+            "District": 2241,
+            "Local": 65,
+            "MHW": 918,
+            "MLW": 593
+          }
+        },
+        "zoom_counts": {
+          "10": 3717,
+          "14": 100
+        }
+      },
+      "woodland": {
+        "feature_count": 2403,
+        "geometry_kinds": {
+          "Polygon": 2403
+        },
+        "property_keys": [],
+        "classification_values": {},
+        "zoom_counts": {
+          "10": 390,
+          "14": 190,
+          "6": 1823
+        }
+      }
+    },
+    "sample_report": "os-sample-inventory.json",
+    "limitations": "Observed counts and values apply only to the 18 selected tiles. Repeated IDs and boundary contacts are hints, not proof of shared topology or clipping. Other zooms and areas may differ."
+  },
+  "inspection_command": "python3 scripts/inspect_mbtiles.py DATASET.mbtiles --tile Z/X/Y --max-tiles 24 --output REPORT.json",
+  "inspection_limits": "Run on an independently selected, bounded XYZ tile manifest. Output is local until reviewed; avoid committing source data or incidental identifying metadata.",
+  "schema_discrepancies": [
+    "Published MVT schema writes Contours with capital C, while MBTiles metadata and selected tiles use lowercase contours; documented type values normal/index appear as Normal/Index in the sample.",
+    "Published Contours attributes list value; MBTiles metadata and selected tiles use height.",
+    "Published greenspace class spelling/case differs from observed Cemetery and Public Park Or Garden.",
+    "Published urban_areas type is not declared in MBTiles metadata and was not present in the selected tiles."
+  ],
+  "attribution": "Contains OS data © Crown copyright and database right 2026.",
+  "attribution_source": "https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments"
+}

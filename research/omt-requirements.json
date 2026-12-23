@@ -1,0 +1,1570 @@
+{
+  "schema": "OpenMapTiles",
+  "source_ref": "2926ede4962a867088218c10f7c00ad1537b259b",
+  "retrieved_on": "2026-12-23",
+  "evidence_status": "documented_implementation_not_observed_tiles",
+  "published_schema_url": "https://openmaptiles.org/docs/schema/",
+  "limitations": [
+    "Field entries are documented implementation declarations, not proof that each property appears on each feature.",
+    "Categorical domains below are keys explicitly enumerated in YAML and may omit SQL-produced or open-ended values.",
+    "Selected OpenFreeMap style requirements are inventoried separately in style-dependencies.json.",
+    "Geometry kinds and first possible zooms come from pinned SQL source selection and are not observations of encoded tiles. Zoom availability depends on feature class, generalisation and actual tileset build settings.",
+    "SQL queries commonly support zoom 14 and above; no native tileset maximum zoom is inferred from this alone."
+  ],
+  "layers": {
+    "transportation": {
+      "description": "**transportation** contains roads, railways, aerial ways, and shipping lines. This layer is directly derived from the OSM road hierarchy. At lower zoom levels major highways from Natural Earth are used. It contains all roads from motorways to primary, secondary and tertiary roads to residential roads and foot paths. Styling the roads is the most essential part of the map. The `transportation` layer also contains polygons for features like plazas.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation/transportation.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation",
+      "geometry_kinds": {
+        "values": [
+          "LineString",
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation/transportation.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 4,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation/transportation.sql",
+        "notes": "Roads, railways and ferry lines have different first zooms; highway polygons enter at z13. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "class": {
+          "description": "Distinguish between more and less important roads or railways and roads under construction. Class is derived from the value of the [`highway`](http://wiki.openstreetmap.org/wiki/Key:highway), [`construction`](http://wiki.openstreetmap.org/wiki/Key:construction), [`railway`](http://wiki.openstreetmap.org/wiki/Key:railway), [`aerialway`](http://wiki.openstreetmap.org/wiki/Key:aerialway), [`route`](http://wiki.openstreetmap.org/wiki/Key:route) tag (for shipping ways), [`busway`](https://wiki.openstreetmap.org/wiki/Key:busway), or [`man_made`](http://wiki.openstreetmap.org/wiki/Key:man_made).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "path",
+            "service",
+            "track",
+            "raceway",
+            "busway",
+            "bus_guideway",
+            "ferry",
+            "motorway_construction",
+            "trunk_construction",
+            "primary_construction",
+            "secondary_construction",
+            "tertiary_construction",
+            "minor_construction",
+            "path_construction",
+            "service_construction",
+            "track_construction",
+            "raceway_construction"
+          ]
+        },
+        "subclass": {
+          "description": "Distinguish more specific classes of railway and path: Subclass is value of the [`railway`](http://wiki.openstreetmap.org/wiki/Key:railway), [`highway`](http://wiki.openstreetmap.org/wiki/Key:highway) (for paths), or [`public_transport`](http://wiki.openstreetmap.org/wiki/Key:public_transport) (for platforms) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "rail",
+            "narrow_gauge",
+            "preserved",
+            "funicular",
+            "subway",
+            "light_rail",
+            "monorail",
+            "tram",
+            "pedestrian",
+            "path",
+            "footway",
+            "cycleway",
+            "steps",
+            "ladder",
+            "bridleway",
+            "corridor",
+            "platform",
+            "ferry (DEPRECATED - use class)"
+          ]
+        },
+        "network": {
+          "description": "The network type derived mainly from [`network`](http://wiki.openstreetmap.org/wiki/Key:network) tag of the road. See more info about [`us-*`](http://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States), [`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway), [`gb-*`](http://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines#UK_roads), or [`ie-*`](http://wiki.openstreetmap.org/wiki/Ireland/Roads).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "brunnel": {
+          "description": "Mark whether way is a tunnel or bridge.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "bridge",
+            "tunnel",
+            "ford"
+          ]
+        },
+        "oneway": {
+          "description": "Mark with `1` whether way is a oneway in the direction of the way, with `-1` whether way is a oneway in the opposite direction of the way or not a oneway with `0`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1,
+            -1
+          ]
+        },
+        "ramp": {
+          "description": "Mark with `1` whether way is a ramp (link or steps) or not with `0`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        },
+        "service": {
+          "description": "Original value of the [`service`](http://wiki.openstreetmap.org/wiki/Key:service) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "spur",
+            "yard",
+            "siding",
+            "crossover",
+            "driveway",
+            "alley",
+            "parking_aisle",
+            "drive-through",
+            "emergency_access",
+            "slipway"
+          ]
+        },
+        "access": {
+          "description": "Access restrictions on this road. Supported values of the [`access`](http://wiki.openstreetmap.org/wiki/Key:access) tag are `no` and `private`, which resolve to `no`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            false
+          ]
+        },
+        "toll": {
+          "description": "Whether this is a toll road, based on the [`toll`](http://wiki.openstreetmap.org/wiki/Key:toll) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        },
+        "expressway": {
+          "description": "Whether this is an expressway, based on the [`expressway`](http://wiki.openstreetmap.org/wiki/Key:expressway) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        },
+        "layer": {
+          "description": "Original value of the [`layer`](http://wiki.openstreetmap.org/wiki/Key:layer) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "level": {
+          "description": "Experimental feature! Filled only for steps and footways. Original value of the [`level`](http://wiki.openstreetmap.org/wiki/Key:level) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "indoor": {
+          "description": "Experimental feature! Filled only for steps and footways. Original value of the [`indoor`](http://wiki.openstreetmap.org/wiki/Key:indoor) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        },
+        "bicycle": {
+          "description": "Original value of the [`bicycle`](http://wiki.openstreetmap.org/wiki/Key:bicycle) tag (highways only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "foot": {
+          "description": "Original value of the [`foot`](http://wiki.openstreetmap.org/wiki/Key:foot) tag (highways only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "horse": {
+          "description": "Original value of the [`horse`](http://wiki.openstreetmap.org/wiki/Key:horse) tag (highways only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "mtb_scale": {
+          "description": "Original value of the [`mtb:scale`](http://wiki.openstreetmap.org/wiki/Key:mtb:scale) tag (highways only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "official": {
+          "description": "Whether or not a path or trail is official according to the land manager.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        },
+        "surface": {
+          "description": "Values of [`surface`](https://wiki.openstreetmap.org/wiki/Key:surface) tag devided into 2 groups `paved` (paved, asphalt, cobblestone, concrete, concrete:lanes, concrete:plates, metal, paving_stones, sett, unhewn_cobblestone, wood) and `unpaved` (unpaved, compacted, dirt, earth, fine_gravel, grass, grass_paver, gravel, gravel_turf, ground, ice, mud, pebblestone, salt, sand, snow, woodchips, rock, clay, laterite).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "paved",
+            "unpaved"
+          ]
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "class is derived from multiple OSM transport tags in the pinned YAML/SQL; the OSM road hierarchy is not a direct OS road-type code.",
+        "link, bridge/tunnel, access, surface and network properties depend on source tags or SQL-derived logic."
+      ]
+    },
+    "transportation_name": {
+      "description": "This is the layer for labelling the highways. Only highways that are named `name=*` and are long enough to place text upon appear. The OSM roads are stitched together if they contain the same name to have better label placement than having many small linestrings. For motorways you should use the `ref` field to label them while for other roads you should use `name`.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation_name/transportation_name.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation_name",
+      "geometry_kinds": {
+        "values": [
+          "LineString",
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation_name/transportation_name.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 6,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation_name/transportation_name.sql",
+        "notes": "Motorway junction point labels enter at z10; named road lines begin at z6. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Highways#Names_and_references) value of the highway.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "ref": {
+          "description": "The OSM [`ref`](http://wiki.openstreetmap.org/wiki/Key:ref) tag of the motorway or its network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "ref_length": {
+          "description": "Length of the `ref` field. Useful for having a shield icon as background for labeling motorways.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "network": {
+          "description": "The network type derived mainly from [`network`](http://wiki.openstreetmap.org/wiki/Key:network) tag of the road. See more info about [`us-*`](http://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States), [`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway), or [`gb-*`](http://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines#UK_roads).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "us-interstate",
+            "us-highway",
+            "us-state",
+            "ca-transcanada",
+            "ca-provincial-arterial",
+            "ca-provincial",
+            "gb-motorway",
+            "gb-trunk",
+            "gb-primary",
+            "ie-motorway",
+            "ie-national",
+            "ie-regional",
+            "road (default)"
+          ]
+        },
+        "class": {
+          "description": "Distinguish between more and less important roads and roads under construction.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "minor",
+            "service",
+            "track",
+            "path",
+            "raceway",
+            "motorway_construction",
+            "trunk_construction",
+            "primary_construction",
+            "secondary_construction",
+            "tertiary_construction",
+            "minor_construction",
+            "service_construction",
+            "track_construction",
+            "path_construction",
+            "raceway_construction",
+            "rail",
+            "transit",
+            "motorway_junction"
+          ]
+        },
+        "subclass": {
+          "description": "Distinguish more specific classes of path: Subclass is value of the [`highway`](http://wiki.openstreetmap.org/wiki/Key:highway) (for paths), and \"junction\" for [`motorway junctions`](http://wiki.openstreetmap.org/wiki/Tag:highway=motorway_junction).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "pedestrian",
+            "path",
+            "footway",
+            "cycleway",
+            "steps",
+            "bridleway",
+            "corridor",
+            "platform",
+            "junction"
+          ]
+        },
+        "brunnel": {
+          "description": "Mark whether way is a bridge, a tunnel or a ford.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "bridge",
+            "tunnel",
+            "ford"
+          ]
+        },
+        "level": {
+          "description": "Experimental feature! Filled only for steps and footways. Original value of [`level`](http://wiki.openstreetmap.org/wiki/Key:level) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "layer": {
+          "description": "Experimental feature! Filled only for steps and footways. Original value of [`layer`](http://wiki.openstreetmap.org/wiki/Key:layer) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "indoor": {
+          "description": "Experimental feature! Filled only for steps and footways. Original value of [`indoor`](http://wiki.openstreetmap.org/wiki/Key:indoor) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        },
+        "route_1_network": {
+          "description": "1st route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_1_ref": {
+          "description": "1st route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_1_name": {
+          "description": "1st route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_1_colour": {
+          "description": "1st route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_2_network": {
+          "description": "2nd route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_2_ref": {
+          "description": "2nd route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_2_name": {
+          "description": "2nd route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_2_colour": {
+          "description": "2nd route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_3_network": {
+          "description": "3rd route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_3_ref": {
+          "description": "3rd route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_3_name": {
+          "description": "3rd route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_3_colour": {
+          "description": "3rd route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_4_network": {
+          "description": "4th route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_4_ref": {
+          "description": "4th route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_4_name": {
+          "description": "4th route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_4_colour": {
+          "description": "4th route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_5_network": {
+          "description": "5th route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_5_ref": {
+          "description": "5th route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_5_name": {
+          "description": "5th route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_5_colour": {
+          "description": "5th route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_6_network": {
+          "description": "6th route concurrency network.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_6_ref": {
+          "description": "6th route concurrency ref.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_6_name": {
+          "description": "6th route concurrency name.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "route_6_colour": {
+          "description": "6th route concurrency colour.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "Named roads are stitched together to improve label placement and filtered for length by the upstream implementation; copying each clipped road fragment would not reproduce this behaviour.",
+        "ref_length and route_1 through route_6 fields are derived and may require route relations absent from source MVT."
+      ]
+    },
+    "building": {
+      "description": "All [OSM Buildings](http://wiki.openstreetmap.org/wiki/Buildings). All building tags are imported ([`building=*`](http://wiki.openstreetmap.org/wiki/Key:building)). Only buildings with tag location:underground are excluded.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/building/building.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/building",
+      "geometry_kinds": {
+        "values": [
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/building/building.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 13,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/building/building.sql",
+        "notes": "z13 uses generalised building blocks; detailed building polygons begin at z14. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "render_height": {
+          "description": "An approximated height from levels and height of the building or building:part.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "render_min_height": {
+          "description": "An approximated height from minimum levels or minimum height of the bottom of the building or building:part.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "colour": {
+          "description": "Colour",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "hide_3d": {
+          "description": "If True, building (part) should not be rendered in 3D. Currently, [building outlines](https://wiki.openstreetmap.org/wiki/Simple_3D_buildings) are marked as hide_3d, when they are the outline of a building relation or when building parts cover more than half of them.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "render_height and render_min_height are approximated from OSM height or level tags; these cannot be safely synthesised from a footprint alone."
+      ]
+    },
+    "landuse": {
+      "description": "Landuse is used to describe use of land by humans. At lower zoom levels this is from Natural Earth data for residential (urban) areas and at higher zoom levels mostly OSM `landuse` tags.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landuse/landuse.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/landuse",
+      "geometry_kinds": {
+        "values": [
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landuse/landuse.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 4,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landuse/landuse.sql",
+        "notes": "z4–5 use Natural Earth urban areas; OSM polygon source begins at z6. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "class": {
+          "description": "Use the **class** to assign special colors to areas. Original value of either the [`landuse`](http://wiki.openstreetmap.org/wiki/Key:landuse), [`amenity`](http://wiki.openstreetmap.org/wiki/Key:amenity), [`leisure`](http://wiki.openstreetmap.org/wiki/Key:leisure), [`tourism`](http://wiki.openstreetmap.org/wiki/Key:tourism), [`place`](http://wiki.openstreetmap.org/wiki/Key:place) or [`waterway`](http://wiki.openstreetmap.org/wiki/Key:waterway) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "railway",
+            "cemetery",
+            "military",
+            "residential",
+            "commercial",
+            "industrial",
+            "garages",
+            "retail",
+            "bus_station",
+            "school",
+            "university",
+            "kindergarten",
+            "college",
+            "library",
+            "hospital",
+            "stadium",
+            "pitch",
+            "playground",
+            "track",
+            "theme_park",
+            "zoo",
+            "suburb",
+            "quarter",
+            "neighbourhood",
+            "dam",
+            "quarry",
+            "parking",
+            "landfill",
+            "prison"
+          ]
+        },
+        "subclass": {
+          "description": "Original value of the [`parking`](http://wiki.openstreetmap.org/wiki/Key:parking) tag. Use this to do more precise styling.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "access": {
+          "description": "Access restrictions. Supported values of the [`access`](http://wiki.openstreetmap.org/wiki/Key:access) tag are `no` and `private`, which resolve to `no`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            false
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "landcover": {
+      "description": "Landcover is used to describe the physical material at the surface of the earth. At lower zoom levels this is from Natural Earth data for glaciers and ice shelves and at higher zoom levels the landcover is [implied by OSM tags](http://wiki.openstreetmap.org/wiki/Landcover). The most common use case for this layer is to style wood (`class=wood`) and grass (`class=grass`) areas.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landcover/landcover.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/landcover",
+      "geometry_kinds": {
+        "values": [
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landcover/landcover.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 0,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/landcover/landcover.sql",
+        "notes": "Low zooms use generalised landcover; detailed OSM polygons begin at z14. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "class": {
+          "description": "Use the **class** to assign natural colors for **landcover**.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "farmland",
+            "ice",
+            "wood",
+            "rock",
+            "grass",
+            "wetland",
+            "sand"
+          ]
+        },
+        "subclass": {
+          "description": "Use **subclass** to do more precise styling. Original value of either the [`natural`](http://wiki.openstreetmap.org/wiki/Key:natural), [`landuse`](http://wiki.openstreetmap.org/wiki/Key:landuse), [`leisure`](http://wiki.openstreetmap.org/wiki/Key:leisure), or [`wetland`](http://wiki.openstreetmap.org/wiki/Key:wetland) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "allotments",
+            "bare_rock",
+            "beach",
+            "bog",
+            "dog_park",
+            "dune",
+            "scrub",
+            "shrubbery",
+            "farm",
+            "farmland",
+            "fell",
+            "flowerbed",
+            "forest",
+            "garden",
+            "glacier",
+            "grass",
+            "grassland",
+            "golf_course",
+            "heath",
+            "mangrove",
+            "marsh",
+            "meadow",
+            "orchard",
+            "park",
+            "plant_nursery",
+            "recreation_ground",
+            "reedbed",
+            "saltern",
+            "saltmarsh",
+            "sand",
+            "scree",
+            "swamp",
+            "tidalflat",
+            "tundra",
+            "village_green",
+            "vineyard",
+            "wet_meadow",
+            "wetland",
+            "wood"
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "park": {
+      "description": "The park layer contains large area features from OpenStreetMap tagged with [`boundary=national_park`](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dnational_park), [`boundary=protected_area`](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dprotected_area), [`leisure=nature_reserve`](http://wiki.openstreetmap.org/wiki/Tag:leisure%3Dnature_reserve), or select values of [`historic=*`](http://wiki.openstreetmap.org/wiki/Key:historic).",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/park/park.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/park",
+      "geometry_kinds": {
+        "values": [
+          "Polygon",
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/park/park.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 4,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/park/park.sql",
+        "notes": "Point label geometry begins at z5; polygon geometry begins at z4. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "class": {
+          "description": "Use the **class** to differentiate between different kinds of features in the `parks` layer. For `boundary=protected_area` parks, the class is determined by the [`protected_area`](http://wiki.openstreetmap.org/wiki/key:protected_area) tag value, falling back to the [`protection_title`](http://wiki.openstreetmap.org/wiki/key:protection_title) value if not present, and defaulting to `protected_area` if neither is available. `national_park` is the class of `protection_title=National Park` and `boundary=national_park`. `nature_reserve` is the class of `protection_title=Nature Reserve` and `leisure=nature_reserve`. The class for other [`protection_title`](http://wiki.openstreetmap.org/wiki/key:protection_title) values is similarly assigned.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the park (point features only). Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name` (point features only). This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en` (point features only). This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "rank": {
+          "description": "Rank of the park within one tile, starting at 1 that is the most important park (point features only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "Point label rank is tile-relative and may require prominence logic beyond polygon class."
+      ]
+    },
+    "water": {
+      "description": "Water polygons representing oceans and lakes. Covered watered areas are excluded (`covered=yes`). On low zoom levels all water originates from Natural Earth. To get a more correct display of the south pole you should also style the covering ice shelves over the water. On higher zoom levels water polygons from [OpenStreetMapData](http://osmdata.openstreetmap.de/) are used. The polygons are split into many smaller polygons to improve rendering performance. This however can lead to less rendering options in clients since these boundaries show up. So you might not be able to use border styling for ocean water features.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water/water.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/water",
+      "geometry_kinds": {
+        "values": [
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water/water.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 0,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water/water.sql",
+        "notes": "Natural Earth and generalised sources at low zooms differ from detailed OSM water. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "id": {
+          "description": "From zoom 6 are taken OSM IDs. Up to zoom 5 there are used Natural Earth lakes, where are propagated the OSM IDs insted of Natural Earth IDs. For smaller area then planet, NE lakes keep their Natural Earth IDs.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "All water polygons from [OpenStreetMapData](http://osmdata.openstreetmap.de/) have the class `ocean`. The water-covered areas of flowing water bodies with the [`water=river`](http://wiki.openstreetmap.org/wiki/Tag:water=river), [`water=canal`](http://wiki.openstreetmap.org/wiki/Tag:water=canal), [`water=stream`](http://wiki.openstreetmap.org/wiki/Tag:water=stream), [`water=ditch`](http://wiki.openstreetmap.org/wiki/Tag:water=ditch), or [`water=drain`](http://wiki.openstreetmap.org/wiki/Tag:water=drain) tags are classified as river. Wet and dry docks tagged [`waterway=dock`](http://wiki.openstreetmap.org/wiki/Tag:waterway=dock) are classified as a `dock`. Various minor waterbodies are classified as a `pond`. Swimming pools tagged [`leisure=swimming_pool`](https://wiki.openstreetmap.org/wiki/Tag:leisure=swimming_pool) are classified as a `swimming_pool` All other water bodies are classified as `lake`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "dock",
+            "river",
+            "pond",
+            "lake",
+            "ocean",
+            "swimming_pool"
+          ]
+        },
+        "intermittent": {
+          "description": "Mark with `1` if it is an [intermittent](http://wiki.openstreetmap.org/wiki/Key:intermittent) water polygon.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        },
+        "brunnel": {
+          "description": "Identifies the type of crossing as either a bridge or a tunnel.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "bridge",
+            "tunnel"
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "waterway": {
+      "description": "OpenStreetMap [waterways](https://wiki.openstreetmap.org/wiki/Waterways) for higher zoom levels (z9 and more) and Natural Earth rivers and lake centerlines for low zoom levels (z3 - z8). Linestrings without a name or which are too short are filtered out at low zoom levels. Till z11 there is `river` class only, in z12 there is also `canal` generated, starting z13 there is no generalization according to `class` field applied. Waterways do not have a `subclass` field.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/waterway/waterway.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/waterway",
+      "geometry_kinds": {
+        "values": [
+          "LineString"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/waterway/waterway.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 3,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/waterway/waterway.sql",
+        "notes": "Natural Earth waterways appear at low zooms; OSM-derived waterways enter at higher zooms. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the waterway. Language-specific values are in `name:xx`. The `name` field may be empty for NaturalEarth data or at lower zoom levels.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "The original value of the [`waterway`](http://wiki.openstreetmap.org/wiki/Key:waterway) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "stream",
+            "river",
+            "canal",
+            "drain",
+            "ditch"
+          ]
+        },
+        "brunnel": {
+          "description": "Mark whether way is a tunnel or bridge.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "bridge",
+            "tunnel"
+          ]
+        },
+        "intermittent": {
+          "description": "Mark with `1` if it is an [intermittent](http://wiki.openstreetmap.org/wiki/Key:intermittent) waterway.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "water_name": {
+      "description": "Lake center lines for labelling lake bodies. This is based of the [osm-lakelines](https://github.com/openmaptiles/osm-lakelines) project which derives nice centerlines from OSM water bodies. Only the most important lakes contain labels.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water_name/water_name.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/water_name",
+      "geometry_kinds": {
+        "values": [
+          "LineString",
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water_name/water_name.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 0,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/water_name/water_name.sql",
+        "notes": "Marine point labels can occur at low zooms; lake centre lines and water points enter later. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the water body. Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "Distinguish between `lake`, `ocean`, `bay`, `strait`, and `sea`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "lake",
+            "bay",
+            "strait",
+            "sea",
+            "ocean"
+          ]
+        },
+        "intermittent": {
+          "description": "Mark with `1` if it is an [intermittent](http://wiki.openstreetmap.org/wiki/Key:intermittent) lake.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "Lake label centre lines use the osm-lakelines project; equivalent geometry may require source-level processing."
+      ]
+    },
+    "place": {
+      "description": "The place layer consists out of [countries](http://wiki.openstreetmap.org/wiki/Tag:place%3Dcountry), [states](http://wiki.openstreetmap.org/wiki/Tag:place%3Dstate), [cities](http://wiki.openstreetmap.org/wiki/Key:place) and [islands](https://wiki.openstreetmap.org/wiki/Tag:place%3Disland). Apart from the roads this is also one of the more important layers to create a beautiful map. We suggest you use different font styles and sizes to create a text hierarchy.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/place/place.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/place",
+      "geometry_kinds": {
+        "values": [
+          "Point",
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/place/place.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 0,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/place/place.sql",
+        "notes": "Classes have distinct zoom thresholds; island and boundary polygons enter at higher zooms. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the place. Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "capital": {
+          "description": "The **capital** field marks the [`admin_level`](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level) of the boundary the place is a capital of.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "class": {
+          "description": "Original value of the [`place`](http://wiki.openstreetmap.org/wiki/Key:place) tag. Distinguish between continents, countries, states, islands and places like settlements or smaller entities. Use **class** to separately style the different places and build a text hierarchy according to their importance. For places derived from boundaries, the original value of the [`boundary`](http://wiki.openstreetmap.org/wiki/Key:boundary) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "continent",
+            "country",
+            "state",
+            "province",
+            "city",
+            "town",
+            "village",
+            "hamlet",
+            "borough",
+            "suburb",
+            "quarter",
+            "neighbourhood",
+            "isolated_dwelling",
+            "island",
+            "aboriginal_lands"
+          ]
+        },
+        "iso_a2": {
+          "description": "Two-letter country code [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Available only for `class=country`. Original value of the [`country_code_iso3166_1_alpha_2`](http://wiki.openstreetmap.org/wiki/Tag:place%3Dcountry) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "rank": {
+          "description": "Countries, states and the most important cities all have a **rank** to boost their importance on the map. The **rank** field for countries and states ranges from `1` to `6` while the **rank** field for cities ranges from `1` to `10` for the most important cities and continues from `10` serially based on the local importance of the city (derived from population and city class). You can use the **rank** to limit density of labels or improve the text hierarchy. The rank value is a combination of the Natural Earth `scalerank`, `labelrank` and `datarank` values for countries and states and for cities consists out of a shifted Natural Earth `scalerank` combined with a local rank within a grid for cities that do not have a Natural Earth `scalerank`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "rank and capital are derived from OSM tagging and source processing; a similar named OS feature does not imply the same values."
+      ]
+    },
+    "poi": {
+      "description": "[Points of interests](http://wiki.openstreetmap.org/wiki/Points_of_interest) containing a of a variety of OpenStreetMap tags. Mostly contains amenities, sport, shop and tourist POIs.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/poi/poi.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/poi",
+      "geometry_kinds": {
+        "values": [
+          "Point",
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/poi/poi.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 10,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/poi/poi.sql",
+        "notes": "SQL includes selected polygon POIs from z10 and point POIs at higher zooms; most POIs begin at z12 or later. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the POI. Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "More general classes of POIs. If there is no more general `class` for the `subclass` this field will contain the same value as `subclass`. But for example for schools you only need to style the class `school` to filter the subclasses `school` and `kindergarten`. Or use the class `shop` to style all shops.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "shop",
+            "office",
+            "town_hall",
+            "golf",
+            "fast_food",
+            "park",
+            "bus",
+            "railway",
+            "aerialway",
+            "entrance",
+            "campsite",
+            "laundry",
+            "grocery",
+            "library",
+            "college",
+            "lodging",
+            "ice_cream",
+            "post",
+            "cafe",
+            "school",
+            "alcohol_shop",
+            "bar",
+            "harbor",
+            "car",
+            "hospital",
+            "cemetery",
+            "attraction",
+            "beer",
+            "music",
+            "stadium",
+            "art_gallery",
+            "clothing_store",
+            "swimming",
+            "castle",
+            "atm",
+            "bank",
+            "fuel",
+            "zoo"
+          ]
+        },
+        "subclass": {
+          "description": "Original value of either the [`amenity`](http://wiki.openstreetmap.org/wiki/Key:amenity), [`barrier`](http://wiki.openstreetmap.org/wiki/Key:barrier), [`historic`](http://wiki.openstreetmap.org/wiki/Key:historic), [`information`](http://wiki.openstreetmap.org/wiki/Key:information), [`landuse`](http://wiki.openstreetmap.org/wiki/Key:landuse), [`leisure`](http://wiki.openstreetmap.org/wiki/Key:leisure), [`railway`](http://wiki.openstreetmap.org/wiki/Key:railway), [`shop`](http://wiki.openstreetmap.org/wiki/Key:shop), [`sport`](http://wiki.openstreetmap.org/wiki/Key:sport), [`station`](http://wiki.openstreetmap.org/wiki/Key:station), [`religion`](http://wiki.openstreetmap.org/wiki/Key:religion), [`tourism`](http://wiki.openstreetmap.org/wiki/Key:tourism), [`aerialway`](http://wiki.openstreetmap.org/wiki/Key:aerialway), [`building`](http://wiki.openstreetmap.org/wiki/Key:building), [`highway`](http://wiki.openstreetmap.org/wiki/Key:highway), [`office`](https://wiki.openstreetmap.org/wiki/Key:office), [`waterway`](http://wiki.openstreetmap.org/wiki/Key:waterway) or [`zoo`](http://wiki.openstreetmap.org/wiki/Key:zoo) tag. Use this to do more precise styling.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "rank": {
+          "description": "The POIs are ranked ascending according to their importance within a grid. The `rank` value shows the local relative importance of a POI within it's cell in the grid. This can be used to reduce label density at *z14*. Since all POIs already need to be contained at *z14* you can use `less than rank=10` epxression to limit POIs. At some point like *z17* you can show all POIs.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "agg_stop": {
+          "description": "Experimental feature! Indicates main platform of public transport stops (buses, trams, and subways). Grouping of platforms is implemented using [`uic_ref`](http://wiki.openstreetmap.org/wiki/Key:uic_ref) tag that is not used worldwide.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        },
+        "level": {
+          "description": "Original value of [`level`](http://wiki.openstreetmap.org/wiki/Key:level) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "layer": {
+          "description": "Original value of [`layer`](http://wiki.openstreetmap.org/wiki/Key:layer) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "indoor": {
+          "description": "Original value of [`indoor`](http://wiki.openstreetmap.org/wiki/Key:indoor) tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1
+          ]
+        }
+      },
+      "sql_derived_fields_review": "documented_examples_only",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": [
+        "rank and aggregation/filtering are implementation decisions, not simply labels attached to every named site."
+      ]
+    },
+    "boundary": {
+      "description": "Contains administrative boundaries as linestrings and aboriginal lands as polygons. Until z4 [Natural Earth data](http://www.naturalearthdata.com/downloads/) is used after which OSM boundaries ([`boundary=administrative`](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative)) are present from z5 to z14 (also for maritime boundaries with `admin_level <= 2` at z4). OSM data contains several [`admin_level`](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level) but for most styles it makes sense to just style `admin_level=2` and `admin_level=4`.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/boundary/boundary.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/boundary",
+      "geometry_kinds": {
+        "values": [
+          "LineString",
+          "Polygon"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/boundary/boundary.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 0,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/boundary/boundary.sql",
+        "notes": "Administrative lines and protected-area polygons have distinct zoom thresholds. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "class": {
+          "description": "Use the **class** to differentiate between different kinds of boundaries. The class for `boundary=aboriginal_lands` is `aboriginal_lands`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value (area features only).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "admin_level": {
+          "description": "OSM [admin_level](http://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#admin_level) indicating the level of importance of this boundary. The `admin_level` corresponds to the lowest `admin_level` the line participates in. At low zoom levels the Natural Earth boundaries are mapped to the equivalent admin levels.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "adm0_l": {
+          "description": "State name on the left of the border. For country boundaries only (`admin_level = 2`).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "adm0_r": {
+          "description": "State name on the right of the border. For country boundaries only (`admin_level = 2`).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "disputed": {
+          "description": "Mark with `1` if the border is disputed.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        },
+        "disputed_name": {
+          "description": "Field containing name of the disputed area (extracted from border relation in OSM, without spaces). For country boundaries only (`admin_level = 2`). Value examples from Asian OSM pbf extract",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "AbuMusaIsland",
+            "BaraHotiiValleys",
+            "ChineseClaim",
+            "Crimea",
+            "Demchok",
+            "Dokdo",
+            "IndianClaim-North",
+            "IndianClaimwesternKashmir",
+            "PakistaniClaim",
+            "SamduValleys",
+            "TirpaniValleys"
+          ]
+        },
+        "claimed_by": {
+          "description": "ISO2 code of country, which wants to see the boundary line. For country boundaries only (`admin_level = 2`).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "maritime": {
+          "description": "Mark with `1` if it is a maritime border.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "aeroway": {
+      "description": "Aeroway polygons based of OpenStreetMap [aeroways](http://wiki.openstreetmap.org/wiki/Aeroways). Airport buildings are contained in the **building** layer but all other airport related polygons can be found in the **aeroway** layer.",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aeroway/aeroway.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/aeroway",
+      "geometry_kinds": {
+        "values": [
+          "LineString",
+          "Polygon",
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aeroway/aeroway.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 10,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aeroway/aeroway.sql",
+        "notes": "Aeroway points appear at z14; lines and polygons begin at z10. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "ref": {
+          "description": "The OSM [`ref`](http://wiki.openstreetmap.org/wiki/Key:ref) tag of the runway/taxiway.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "The original value of [`aeroway`](http://wiki.openstreetmap.org/wiki/Key:aeroway) or `area:aeroway` tag.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "aerodrome",
+            "heliport",
+            "runway",
+            "helipad",
+            "taxiway",
+            "apron",
+            "gate"
+          ]
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "housenumber": {
+      "description": "Everything in OpenStreetMap which contains a `addr:housenumber` tag useful for labelling housenumbers on a map. This adds significant size to *z14*. For buildings the centroid of the building is used as housenumber. Duplicates within a tile are dropped if they have the same street/block_number (records without name tag are prioritized for preservation).",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/housenumber/housenumber.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/housenumber",
+      "geometry_kinds": {
+        "values": [
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/housenumber/housenumber.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 14,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/housenumber/housenumber.sql",
+        "notes": "Housenumber points are selected at z14 and above. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "housenumber": {
+          "description": "Value of the [`addr:housenumber`](http://wiki.openstreetmap.org/wiki/Key:addr) tag. If there are multiple values separated by semi-colons, the first and last value separated by a dash.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "mountain_peak": {
+      "description": "[Natural peaks](http://wiki.openstreetmap.org/wiki/Tag:natural%3Dpeak)",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/mountain_peak/mountain_peak.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/mountain_peak",
+      "geometry_kinds": {
+        "values": [
+          "Point",
+          "LineString"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/mountain_peak/mountain_peak.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 7,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/mountain_peak/mountain_peak.sql",
+        "notes": "Peak points begin at z7; mountain lines begin at z13. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the peak. Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "Use the **class** to differentiate between natural objects.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "peak",
+            "volcano",
+            "saddle",
+            "ridge",
+            "cliff",
+            "arete"
+          ]
+        },
+        "ele": {
+          "description": "Elevation (`ele`) in meters.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "ele_ft": {
+          "description": "Elevation (`ele`) in feet.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "customary_ft": {
+          "description": "Value 1 for peaks in location where feet is used as customary unit (USA).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            1,
+            null
+          ]
+        },
+        "rank": {
+          "description": "Rank of the peak within one tile (starting at 1 that is the most important peak).",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    },
+    "aerodrome_label": {
+      "description": "[Aerodrome labels](http://wiki.openstreetmap.org/wiki/Tag:aeroway%3Daerodrome)",
+      "implementation_yaml_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aerodrome_label/aerodrome_label.yaml",
+      "implementation_sql_url": "https://github.com/openmaptiles/openmaptiles/tree/2926ede4962a867088218c10f7c00ad1537b259b/layers/aerodrome_label",
+      "geometry_kinds": {
+        "values": [
+          "Point"
+        ],
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aerodrome_label/aerodrome_label.sql"
+      },
+      "zoom_bands": {
+        "sql_first_possible_zoom": 8,
+        "sql_query_upper_bound": null,
+        "native_tile_maxzoom": null,
+        "evidence_status": "documented_implementation",
+        "evidence_url": "https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/aerodrome_label/aerodrome_label.sql",
+        "notes": "Aerodrome label points begin at z8. This describes SQL selection, not verified tile availability; native tileset maxzoom is unverified."
+      },
+      "fields": {
+        "name": {
+          "description": "The OSM [`name`](http://wiki.openstreetmap.org/wiki/Key:name) value of the aerodrome. Language-specific values are in `name:xx`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_en": {
+          "description": "English name `name:en` if available, otherwise `name`. This is deprecated and will be removed in a future release in favor of `name:en`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "name_de": {
+          "description": "German name `name:de` if available, otherwise `name` or `name:en`. This is deprecated and will be removed in a future release in favor of `name:de`.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "class": {
+          "description": "Distinguish between more and less important aerodromes. Class is derived from the value of [`aerodrome`](http://wiki.openstreetmap.org/wiki/Proposed_features/Aerodrome) and `aerodrome:type` tags.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": [
+            "international",
+            "public",
+            "regional",
+            "military",
+            "private",
+            "other"
+          ]
+        },
+        "iata": {
+          "description": "3-character code issued by the IATA.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "icao": {
+          "description": "4-letter code issued by the ICAO.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "ele": {
+          "description": "Elevation (`ele`) in meters.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        },
+        "ele_ft": {
+          "description": "Elevation (`ele`) in feets.",
+          "documented_type": null,
+          "presence": "unspecified_in_layer_yaml",
+          "categorical_values": null
+        }
+      },
+      "sql_derived_fields_review": "pending",
+      "actual_tile_validation": "not_performed",
+      "implementation_notes": []
+    }
+  }
+}

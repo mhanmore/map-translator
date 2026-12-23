@@ -1,0 +1,79 @@
+schema_version: 1
+status: design_only
+coordinate_reference_system: EPSG:4326
+selection_basis: Public Great Britain locations chosen for technical feature diversity and dataset coverage.
+source_releases:
+  os_open_zoomstack: '2026-12'
+  comparison: to_be_pinned_before_phase_2
+zoom_policy:
+  proposed_zooms: [6, 10, 14]
+  os_native_zoom_range_from_mbtiles_metadata: [0, 14]
+  comparison_native_zoom: verify_from_source_metadata_before_phase_2
+  overzoom: record_separately_and_never_treat_as_native_observation
+tile_coordinate_system: XYZ
+budget:
+  maximum_unique_tiles_per_source: 150
+  maximum_download_mib_per_source: 50
+  policy: Stop at either cap; obtain tiles only through a permitted access method and record actual counts and bytes.
+  openfreemap_hosted_tiles: Do not bulk download; check current service terms before any request.
+phase_1_os_inventory:
+  unique_xyz_tiles: 18
+  report: ../research/os-sample-inventory.json
+  comparison_tiles: 0
+samples:
+  - id: london_centre
+    bounds_wgs84: [-0.145, 51.505, -0.105, 51.535]
+    rationale: Dense urban roads, buildings, water and labels.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 21, 31, 21]
+      '10': [511, 340, 511, 340]
+      '14': [8185, 5446, 8187, 5448]
+  - id: manchester_edge
+    bounds_wgs84: [-2.31, 53.42, -2.25, 53.46]
+    rationale: Suburban streets, junctions and parks.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 20, 31, 20]
+      '10': [505, 331, 505, 331]
+      '14': [8086, 5302, 8089, 5305]
+  - id: york_rail
+    bounds_wgs84: [-1.11, 53.94, -1.05, 53.98]
+    rationale: Railway corridors, station vicinity, bridges and urban streets.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 20, 31, 20]
+      '10': [508, 328, 509, 329]
+      '14': [8141, 5262, 8144, 5265]
+  - id: brecon_rural
+    bounds_wgs84: [-3.50, 51.92, -3.43, 51.96]
+    rationale: Rural roads, paths, open land and relief labels.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 21, 31, 21]
+      '10': [502, 338, 502, 338]
+      '14': [8032, 5414, 8035, 5417]
+  - id: forest_of_dean
+    bounds_wgs84: [-2.60, 51.76, -2.53, 51.80]
+    rationale: Woodland, land cover, tracks and settlement edges.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 21, 31, 21]
+      '10': [504, 339, 504, 339]
+      '14': [8073, 5426, 8076, 5429]
+  - id: cornwall_coast
+    bounds_wgs84: [-5.10, 50.10, -5.02, 50.15]
+    rationale: Coastline, foreshore, water and coastal roads.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [31, 21, 31, 21]
+      '10': [497, 346, 497, 346]
+      '14': [7959, 5545, 7963, 5549]
+  - id: cambridge_seam
+    bounds_wgs84: [0.08, 52.17, 0.16, 52.21]
+    rationale: Agricultural fringe, paths and features crossing multiple tile seams.
+    zooms: [6, 10, 14]
+    xyz_ranges:
+      '6': [32, 21, 32, 21]
+      '10': [512, 337, 512, 337]
+      '14': [8195, 5396, 8199, 5399]

@@ -1,0 +1,1167 @@
+{
+  "input": "os-open-zoomstack-2026-12.mbtiles",
+  "layers": {
+    "airports": {
+      "boundary_contacts": 0,
+      "classification_values": {},
+      "extents": {
+        "4096": 2
+      },
+      "feature_count": 2,
+      "feature_ids_present": 2,
+      "geometries": {
+        "Point": 2
+      },
+      "properties": {
+        "name": {
+          "absent": 0,
+          "present": 2,
+          "types": {
+            "str": 2
+          }
+        }
+      },
+      "repeated_feature_ids": 1,
+      "zoom_counts": {
+        "10": 2
+      }
+    },
+    "boundaries": {
+      "boundary_contacts": 10,
+      "classification_values": {
+        "type": {
+          "National": 35
+        }
+      },
+      "extents": {
+        "4096": 3
+      },
+      "feature_count": 35,
+      "feature_ids_present": 35,
+      "geometries": {
+        "LineString": 35
+      },
+      "properties": {
+        "type": {
+          "absent": 0,
+          "present": 35,
+          "types": {
+            "str": 35
+          }
+        }
+      },
+      "repeated_feature_ids": 7,
+      "zoom_counts": {
+        "10": 3,
+        "6": 32
+      }
+    },
+    "buildings": {
+      "boundary_contacts": 1022,
+      "classification_values": {},
+      "extents": {
+        "4096": 7
+      },
+      "feature_count": 5282,
+      "feature_ids_present": 5282,
+      "geometries": {
+        "Polygon": 5282
+      },
+      "properties": {
+        "uuid": {
+          "absent": 0,
+          "present": 5282,
+          "types": {
+            "str": 5282
+          }
+        }
+      },
+      "repeated_feature_ids": 3381,
+      "zoom_counts": {
+        "14": 5282
+      }
+    },
+    "contours": {
+      "boundary_contacts": 528,
+      "classification_values": {
+        "type": {
+          "Index": 1801,
+          "Normal": 111
+        }
+      },
+      "extents": {
+        "4096": 15
+      },
+      "feature_count": 1912,
+      "feature_ids_present": 1912,
+      "geometries": {
+        "LineString": 1912
+      },
+      "properties": {
+        "height": {
+          "absent": 0,
+          "present": 1912,
+          "types": {
+            "float": 1912
+          }
+        },
+        "type": {
+          "absent": 0,
+          "present": 1912,
+          "types": {
+            "str": 1912
+          }
+        }
+      },
+      "repeated_feature_ids": 1222,
+      "zoom_counts": {
+        "10": 1772,
+        "14": 140
+      }
+    },
+    "etl": {
+      "boundary_contacts": 1,
+      "classification_values": {},
+      "extents": {
+        "4096": 1
+      },
+      "feature_count": 1,
+      "feature_ids_present": 1,
+      "geometries": {
+        "LineString": 1
+      },
+      "properties": {},
+      "repeated_feature_ids": 0,
+      "zoom_counts": {
+        "14": 1
+      }
+    },
+    "foreshore": {
+      "boundary_contacts": 45,
+      "classification_values": {},
+      "extents": {
+        "4096": 5
+      },
+      "feature_count": 271,
+      "feature_ids_present": 271,
+      "geometries": {
+        "Polygon": 271
+      },
+      "properties": {},
+      "repeated_feature_ids": 81,
+      "zoom_counts": {
+        "10": 261,
+        "14": 10
+      }
+    },
+    "greenspaces": {
+      "boundary_contacts": 984,
+      "classification_values": {
+        "type": {
+          "Allotments Or Community Growing Spaces": 765,
+          "Bowling Green": 450,
+          "Cemetery": 266,
+          "Golf Course": 165,
+          "Other Sports Facility": 961,
+          "Play Space": 1041,
+          "Playing Field": 1109,
+          "Public Park Or Garden": 2148,
+          "Religious Grounds": 1135,
+          "Tennis Court": 514
+        }
+      },
+      "extents": {
+        "4096": 12
+      },
+      "feature_count": 8554,
+      "feature_ids_present": 8554,
+      "geometries": {
+        "Polygon": 8554
+      },
+      "properties": {
+        "type": {
+          "absent": 0,
+          "present": 8554,
+          "types": {
+            "str": 8554
+          }
+        }
+      },
+      "repeated_feature_ids": 3111,
+      "zoom_counts": {
+        "10": 8405,
+        "14": 149
+      }
+    },
+    "names": {
+      "boundary_contacts": 182,
+      "classification_values": {
+        "type": {
+          "Capital": 4,
+          "City": 77,
+          "Country": 2,
+          "Greenspace": 113,
+          "Hamlet": 240,
+          "Landform": 3,
+          "National Park": 13,
+          "Sites": 73,
+          "Small Settlements": 6,
+          "Suburban Area": 632,
+          "Town": 41,
+          "Village": 350,
+          "Water": 6,
+          "Woodland": 5
+        }
+      },
+      "extents": {
+        "4096": 17
+      },
+      "feature_count": 1565,
+      "feature_ids_present": 1565,
+      "geometries": {
+        "Point": 1565
+      },
+      "properties": {
+        "name1": {
+          "absent": 0,
+          "present": 1565,
+          "types": {
+            "str": 1565
+          }
+        },
+        "name1language": {
+          "absent": 1323,
+          "present": 242,
+          "types": {
+            "str": 242
+          }
+        },
+        "name2": {
+          "absent": 1322,
+          "present": 243,
+          "types": {
+            "str": 243
+          }
+        },
+        "name2language": {
+          "absent": 1323,
+          "present": 242,
+          "types": {
+            "str": 242
+          }
+        },
+        "type": {
+          "absent": 0,
+          "present": 1565,
+          "types": {
+            "str": 1565
+          }
+        }
+      },
+      "repeated_feature_ids": 1153,
+      "zoom_counts": {
+        "10": 1263,
+        "14": 216,
+        "6": 86
+      }
+    },
+    "national_parks": {
+      "boundary_contacts": 6,
+      "classification_values": {},
+      "extents": {
+        "4096": 5
+      },
+      "feature_count": 24,
+      "feature_ids_present": 24,
+      "geometries": {
+        "Polygon": 24
+      },
+      "properties": {},
+      "repeated_feature_ids": 5,
+      "zoom_counts": {
+        "10": 1,
+        "14": 1,
+        "6": 22
+      }
+    },
+    "rail": {
+      "boundary_contacts": 830,
+      "classification_values": {
+        "type": {
+          "Multi Track": 7258,
+          "Narrow Gauge": 13,
+          "Single Track": 2491,
+          "Tunnel": 721
+        }
+      },
+      "extents": {
+        "4096": 10
+      },
+      "feature_count": 10483,
+      "feature_ids_present": 10483,
+      "geometries": {
+        "LineString": 10483
+      },
+      "properties": {
+        "type": {
+          "absent": 0,
+          "present": 10483,
+          "types": {
+            "str": 10483
+          }
+        }
+      },
+      "repeated_feature_ids": 3272,
+      "zoom_counts": {
+        "10": 10308,
+        "14": 175
+      }
+    },
+    "railwaystations": {
+      "boundary_contacts": 0,
+      "classification_values": {
+        "type": {
+          "Light Rapid Transit Station": 1,
+          "London Underground Station": 5,
+          "Railway Station": 2,
+          "Railway Station And London Underground Station": 1
+        }
+      },
+      "extents": {
+        "4096": 4
+      },
+      "feature_count": 9,
+      "feature_ids_present": 9,
+      "geometries": {
+        "Point": 9
+      },
+      "properties": {
+        "name": {
+          "absent": 0,
+          "present": 9,
+          "types": {
+            "str": 9
+          }
+        },
+        "type": {
+          "absent": 0,
+          "present": 9,
+          "types": {
+            "str": 9
+          }
+        }
+      },
+      "repeated_feature_ids": 3,
+      "zoom_counts": {
+        "14": 9
+      }
+    },
+    "roads": {
+      "boundary_contacts": 16079,
+      "classification_values": {
+        "level": {
+          "0": 126192,
+          "1": 3867,
+          "2": 5
+        },
+        "type": {
+          "A Road": 17651,
+          "B Road": 8886,
+          "Guided Busway": 111,
+          "Local": 1249,
+          "Minor": 197,
+          "Motorway": 12294,
+          "Primary": 89315,
+          "Restricted": 361,
+          "Tunnels": 168
+        }
+      },
+      "extents": {
+        "4096": 17
+      },
+      "feature_count": 130232,
+      "feature_ids_present": 130232,
+      "geometries": {
+        "LineString": 130232
+      },
+      "properties": {
+        "level": {
+          "absent": 168,
+          "present": 130064,
+          "types": {
+            "int": 130064
+          }
+        },
+        "name": {
+          "absent": 47476,
+          "present": 82756,
+          "types": {
+            "str": 82756
+          }
+        },
+        "number": {
+          "absent": 2086,
+          "present": 128146,
+          "types": {
+            "str": 128146
+          }
+        },
+        "type": {
+          "absent": 0,
+          "present": 130232,
+          "types": {
+            "str": 130232
+          }
+        }
+      },
+      "repeated_feature_ids": 51329,
+      "zoom_counts": {
+        "10": 36548,
+        "14": 2290,
+        "6": 91394
+      }
+    },
+    "sea": {
+      "boundary_contacts": 81,
+      "classification_values": {},
+      "extents": {
+        "4096": 5
+      },
+      "feature_count": 617,
+      "feature_ids_present": 617,
+      "geometries": {
+        "Polygon": 617
+      },
+      "properties": {},
+      "repeated_feature_ids": 168,
+      "zoom_counts": {
+        "10": 265,
+        "14": 5,
+        "6": 347
+      }
+    },
+    "sites": {
+      "boundary_contacts": 40,
+      "classification_values": {
+        "type": {
+          "Education": 82,
+          "Medical Care": 8
+        }
+      },
+      "extents": {
+        "4096": 5
+      },
+      "feature_count": 90,
+      "feature_ids_present": 90,
+      "geometries": {
+        "Polygon": 90
+      },
+      "properties": {
+        "type": {
+          "absent": 0,
+          "present": 90,
+          "types": {
+            "str": 90
+          }
+        }
+      },
+      "repeated_feature_ids": 51,
+      "zoom_counts": {
+        "14": 90
+      }
+    },
+    "surfacewater": {
+      "boundary_contacts": 93,
+      "classification_values": {},
+      "extents": {
+        "4096": 16
+      },
+      "feature_count": 448,
+      "feature_ids_present": 448,
+      "geometries": {
+        "Polygon": 448
+      },
+      "properties": {},
+      "repeated_feature_ids": 152,
+      "zoom_counts": {
+        "10": 172,
+        "14": 58,
+        "6": 218
+      }
+    },
+    "urban_areas": {
+      "boundary_contacts": 145,
+      "classification_values": {},
+      "extents": {
+        "4096": 10
+      },
+      "feature_count": 809,
+      "feature_ids_present": 809,
+      "geometries": {
+        "Polygon": 809
+      },
+      "properties": {},
+      "repeated_feature_ids": 468,
+      "zoom_counts": {
+        "10": 144,
+        "6": 665
+      }
+    },
+    "waterlines": {
+      "boundary_contacts": 665,
+      "classification_values": {
+        "type": {
+          "District": 2241,
+          "Local": 65,
+          "MHW": 918,
+          "MLW": 593
+        }
+      },
+      "extents": {
+        "4096": 12
+      },
+      "feature_count": 3817,
+      "feature_ids_present": 3817,
+      "geometries": {
+        "LineString": 3817
+      },
+      "properties": {
+        "type": {
+          "absent": 0,
+          "present": 3817,
+          "types": {
+            "str": 3817
+          }
+        }
+      },
+      "repeated_feature_ids": 2767,
+      "zoom_counts": {
+        "10": 3717,
+        "14": 100
+      }
+    },
+    "woodland": {
+      "boundary_contacts": 418,
+      "classification_values": {},
+      "extents": {
+        "4096": 18
+      },
+      "feature_count": 2403,
+      "feature_ids_present": 2403,
+      "geometries": {
+        "Polygon": 2403
+      },
+      "properties": {},
+      "repeated_feature_ids": 1440,
+      "zoom_counts": {
+        "10": 390,
+        "14": 190,
+        "6": 1823
+      }
+    }
+  },
+  "metadata": {
+    "center": "-3.2602,58.6287,10",
+    "format": "pbf",
+    "json": "{\"vector_layers\":[{\"id\":\"sea\",\"description\":\"\",\"fields\":{}},{\"id\":\"names\",\"description\":\"\",\"fields\":{\"type\":\"String\",\"name1\":\"String\",\"name1language\":\"String\",\"name2\":\"String\",\"name2language\":\"String\"}},{\"id\":\"rail\",\"description\":\"\",\"fields\":{\"type\":\"String\"}},{\"id\":\"waterlines\",\"description\":\"\",\"fields\":{\"type\":\"String\"}},{\"id\":\"etl\",\"description\":\"\",\"fields\":{}},{\"id\":\"foreshore\",\"description\":\"\",\"fields\":{}},{\"id\":\"sites\",\"description\":\"\",\"fields\":{\"type\":\"String\"}},{\"id\":\"railwaystations\",\"description\":\"\",\"fields\":{\"type\":\"String\",\"name\":\"String\"}},{\"id\":\"roads\",\"description\":\"\",\"fields\":{\"type\":\"String\",\"name\":\"String\",\"number\":\"String\",\"level\":\"Number\"}},{\"id\":\"greenspaces\",\"description\":\"\",\"fields\":{\"type\":\"String\"}},{\"id\":\"contours\",\"description\":\"\",\"fields\":{\"type\":\"String\",\"height\":\"Number\"}},{\"id\":\"buildings\",\"description\":\"\",\"fields\":{\"uuid\":\"String\"}},{\"id\":\"boundaries\",\"description\":\"\",\"fields\":{\"type\":\"String\"}},{\"id\":\"airports\",\"description\":\"\",\"fields\":{\"name\":\"String\"}},{\"id\":\"woodland\",\"description\":\"\",\"fields\":{}},{\"id\":\"national_parks\",\"description\":\"\",\"fields\":{}},{\"id\":\"urban_areas\",\"description\":\"\",\"fields\":{}},{\"id\":\"surfacewater\",\"description\":\"\",\"fields\":{}}]}",
+    "maxzoom": "14",
+    "minzoom": "0",
+    "name": "OS_Open_Zoomstack"
+  },
+  "native_zoom_range": [
+    0,
+    14
+  ],
+  "selection": {
+    "max_tiles": 18,
+    "method": "explicit_xyz",
+    "missing_xyz": [],
+    "requested_xyz": [
+      [
+        6,
+        31,
+        21
+      ],
+      [
+        10,
+        511,
+        340
+      ],
+      [
+        14,
+        8186,
+        5447
+      ],
+      [
+        6,
+        31,
+        20
+      ],
+      [
+        10,
+        505,
+        331
+      ],
+      [
+        14,
+        8087,
+        5303
+      ],
+      [
+        10,
+        508,
+        328
+      ],
+      [
+        14,
+        8142,
+        5263
+      ],
+      [
+        10,
+        502,
+        338
+      ],
+      [
+        14,
+        8033,
+        5415
+      ],
+      [
+        10,
+        504,
+        339
+      ],
+      [
+        14,
+        8074,
+        5427
+      ],
+      [
+        10,
+        497,
+        346
+      ],
+      [
+        14,
+        7961,
+        5547
+      ],
+      [
+        6,
+        32,
+        21
+      ],
+      [
+        10,
+        512,
+        337
+      ],
+      [
+        14,
+        8197,
+        5397
+      ],
+      [
+        14,
+        8198,
+        5397
+      ]
+    ]
+  },
+  "tiles": [
+    {
+      "compressed_bytes": 332639,
+      "encoding": "gzip",
+      "layers": {
+        "boundaries": 7,
+        "names": 37,
+        "national_parks": 14,
+        "roads": 34316,
+        "sea": 141,
+        "surfacewater": 95,
+        "urban_areas": 298,
+        "woodland": 832
+      },
+      "tms_row": 42,
+      "wgs84_bounds": [
+        -5.625,
+        48.92249926375824,
+        0.0,
+        52.48278022207821
+      ],
+      "xyz": [
+        6,
+        31,
+        21
+      ]
+    },
+    {
+      "compressed_bytes": 381501,
+      "encoding": "gzip",
+      "layers": {
+        "contours": 134,
+        "foreshore": 92,
+        "greenspaces": 4316,
+        "names": 292,
+        "rail": 7124,
+        "roads": 20538,
+        "surfacewater": 83,
+        "urban_areas": 1,
+        "waterlines": 879,
+        "woodland": 37
+      },
+      "tms_row": 683,
+      "wgs84_bounds": [
+        -0.3515625,
+        51.39920565355377,
+        0.0,
+        51.6180165487737
+      ],
+      "xyz": [
+        10,
+        511,
+        340
+      ]
+    },
+    {
+      "compressed_bytes": 51452,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 457,
+        "contours": 3,
+        "foreshore": 7,
+        "greenspaces": 32,
+        "names": 57,
+        "rail": 23,
+        "railwaystations": 6,
+        "roads": 811,
+        "sites": 26,
+        "surfacewater": 2,
+        "waterlines": 29,
+        "woodland": 4
+      },
+      "tms_row": 10936,
+      "wgs84_bounds": [
+        -0.1318359375,
+        51.50874245880333,
+        -0.10986328125,
+        51.52241608253254
+      ],
+      "xyz": [
+        14,
+        8186,
+        5447
+      ]
+    },
+    {
+      "compressed_bytes": 435636,
+      "encoding": "gzip",
+      "layers": {
+        "boundaries": 25,
+        "names": 39,
+        "national_parks": 6,
+        "roads": 46651,
+        "sea": 125,
+        "surfacewater": 85,
+        "urban_areas": 253,
+        "woodland": 824
+      },
+      "tms_row": 43,
+      "wgs84_bounds": [
+        -5.625,
+        52.48278022207821,
+        0.0,
+        55.77657301866769
+      ],
+      "xyz": [
+        6,
+        31,
+        20
+      ]
+    },
+    {
+      "compressed_bytes": 193939,
+      "encoding": "gzip",
+      "layers": {
+        "airports": 1,
+        "contours": 299,
+        "greenspaces": 2256,
+        "names": 305,
+        "rail": 1957,
+        "roads": 10170,
+        "surfacewater": 27,
+        "urban_areas": 13,
+        "waterlines": 341,
+        "woodland": 70
+      },
+      "tms_row": 692,
+      "wgs84_bounds": [
+        -2.4609375,
+        53.33087298301705,
+        -2.109375,
+        53.54030739150021
+      ],
+      "xyz": [
+        10,
+        505,
+        331
+      ]
+    },
+    {
+      "compressed_bytes": 58148,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 1059,
+        "contours": 9,
+        "etl": 1,
+        "greenspaces": 12,
+        "names": 14,
+        "rail": 12,
+        "railwaystations": 1,
+        "roads": 252,
+        "sites": 6,
+        "surfacewater": 11,
+        "woodland": 49
+      },
+      "tms_row": 11080,
+      "wgs84_bounds": [
+        -2.30712890625,
+        53.435719206694195,
+        -2.28515625,
+        53.44880683542758
+      ],
+      "xyz": [
+        14,
+        8087,
+        5303
+      ]
+    },
+    {
+      "compressed_bytes": 35022,
+      "encoding": "gzip",
+      "layers": {
+        "contours": 83,
+        "greenspaces": 392,
+        "names": 90,
+        "rail": 311,
+        "roads": 988,
+        "surfacewater": 6,
+        "urban_areas": 16,
+        "waterlines": 273,
+        "woodland": 29
+      },
+      "tms_row": 695,
+      "wgs84_bounds": [
+        -1.40625,
+        53.9560855309879,
+        -1.0546875,
+        54.1624339680678
+      ],
+      "xyz": [
+        10,
+        508,
+        328
+      ]
+    },
+    {
+      "compressed_bytes": 65170,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 966,
+        "contours": 14,
+        "greenspaces": 23,
+        "names": 22,
+        "rail": 81,
+        "railwaystations": 1,
+        "roads": 457,
+        "sites": 7,
+        "surfacewater": 7,
+        "woodland": 13
+      },
+      "tms_row": 11120,
+      "wgs84_bounds": [
+        -1.0986328125,
+        53.9560855309879,
+        -1.07666015625,
+        53.969012350740314
+      ],
+      "xyz": [
+        14,
+        8142,
+        5263
+      ]
+    },
+    {
+      "compressed_bytes": 51303,
+      "encoding": "gzip",
+      "layers": {
+        "contours": 575,
+        "greenspaces": 112,
+        "names": 82,
+        "national_parks": 1,
+        "roads": 585,
+        "surfacewater": 11,
+        "urban_areas": 5,
+        "waterlines": 475,
+        "woodland": 81
+      },
+      "tms_row": 685,
+      "wgs84_bounds": [
+        -3.515625,
+        51.835777520452474,
+        -3.1640625,
+        52.05249047600099
+      ],
+      "xyz": [
+        10,
+        502,
+        338
+      ]
+    },
+    {
+      "compressed_bytes": 11005,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 71,
+        "contours": 26,
+        "names": 7,
+        "national_parks": 1,
+        "roads": 39,
+        "surfacewater": 11,
+        "waterlines": 28,
+        "woodland": 33
+      },
+      "tms_row": 10968,
+      "wgs84_bounds": [
+        -3.49365234375,
+        51.944264879028765,
+        -3.4716796875,
+        51.95780738871553
+      ],
+      "xyz": [
+        14,
+        8033,
+        5415
+      ]
+    },
+    {
+      "compressed_bytes": 65767,
+      "encoding": "gzip",
+      "layers": {
+        "boundaries": 3,
+        "contours": 355,
+        "foreshore": 48,
+        "greenspaces": 307,
+        "names": 207,
+        "rail": 257,
+        "roads": 1108,
+        "surfacewater": 23,
+        "urban_areas": 27,
+        "waterlines": 574,
+        "woodland": 58
+      },
+      "tms_row": 684,
+      "wgs84_bounds": [
+        -2.8125,
+        51.6180165487737,
+        -2.4609375,
+        51.835777520452474
+      ],
+      "xyz": [
+        10,
+        504,
+        339
+      ]
+    },
+    {
+      "compressed_bytes": 10753,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 11,
+        "contours": 75,
+        "names": 8,
+        "roads": 8,
+        "surfacewater": 2,
+        "waterlines": 11,
+        "woodland": 36
+      },
+      "tms_row": 10956,
+      "wgs84_bounds": [
+        -2.5927734375,
+        51.78143560443119,
+        -2.57080078125,
+        51.795027225829145
+      ],
+      "xyz": [
+        14,
+        8074,
+        5427
+      ]
+    },
+    {
+      "compressed_bytes": 71249,
+      "encoding": "gzip",
+      "layers": {
+        "contours": 233,
+        "foreshore": 121,
+        "greenspaces": 360,
+        "names": 186,
+        "rail": 324,
+        "roads": 1220,
+        "sea": 265,
+        "surfacewater": 12,
+        "urban_areas": 39,
+        "waterlines": 916,
+        "woodland": 81
+      },
+      "tms_row": 677,
+      "wgs84_bounds": [
+        -5.2734375,
+        50.06419173665909,
+        -4.921875,
+        50.28933925329178
+      ],
+      "xyz": [
+        10,
+        497,
+        346
+      ]
+    },
+    {
+      "compressed_bytes": 1050,
+      "encoding": "gzip",
+      "layers": {
+        "contours": 5,
+        "foreshore": 3,
+        "sea": 5,
+        "waterlines": 6,
+        "woodland": 1
+      },
+      "tms_row": 10836,
+      "wgs84_bounds": [
+        -5.07568359375,
+        50.12057809796008,
+        -5.0537109375,
+        50.13466432216695
+      ],
+      "xyz": [
+        14,
+        7961,
+        5547
+      ]
+    },
+    {
+      "compressed_bytes": 102345,
+      "encoding": "gzip",
+      "layers": {
+        "names": 10,
+        "national_parks": 2,
+        "roads": 10427,
+        "sea": 81,
+        "surfacewater": 38,
+        "urban_areas": 114,
+        "woodland": 167
+      },
+      "tms_row": 42,
+      "wgs84_bounds": [
+        0.0,
+        48.92249926375824,
+        5.625,
+        52.48278022207821
+      ],
+      "xyz": [
+        6,
+        32,
+        21
+      ]
+    },
+    {
+      "compressed_bytes": 51918,
+      "encoding": "gzip",
+      "layers": {
+        "airports": 1,
+        "contours": 93,
+        "greenspaces": 662,
+        "names": 101,
+        "rail": 335,
+        "roads": 1939,
+        "surfacewater": 10,
+        "urban_areas": 43,
+        "waterlines": 259,
+        "woodland": 34
+      },
+      "tms_row": 686,
+      "wgs84_bounds": [
+        0.0,
+        52.05249047600099,
+        0.3515625,
+        52.26815737376817
+      ],
+      "xyz": [
+        10,
+        512,
+        337
+      ]
+    },
+    {
+      "compressed_bytes": 56055,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 817,
+        "contours": 4,
+        "greenspaces": 44,
+        "names": 68,
+        "roads": 282,
+        "sites": 39,
+        "surfacewater": 25,
+        "waterlines": 26,
+        "woodland": 48
+      },
+      "tms_row": 10986,
+      "wgs84_bounds": [
+        0.10986328125,
+        52.187404745599686,
+        0.1318359375,
+        52.20087371733219
+      ],
+      "xyz": [
+        14,
+        8197,
+        5397
+      ]
+    },
+    {
+      "compressed_bytes": 95979,
+      "encoding": "gzip",
+      "layers": {
+        "buildings": 1901,
+        "contours": 4,
+        "greenspaces": 38,
+        "names": 40,
+        "rail": 59,
+        "railwaystations": 1,
+        "roads": 441,
+        "sites": 12,
+        "woodland": 6
+      },
+      "tms_row": 10986,
+      "wgs84_bounds": [
+        0.1318359375,
+        52.187404745599686,
+        0.15380859375,
+        52.20087371733219
+      ],
+      "xyz": [
+        14,
+        8198,
+        5397
+      ]
+    }
+  ],
+  "warnings": [
+    "Boundary contacts and repeated IDs are hints only; clipped features and topology require spatial review"
+  ],
+  "attribution": "Contains OS data © Crown copyright and database right 2026.",
+  "attribution_source": "https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments"
+}

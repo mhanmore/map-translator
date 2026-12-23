@@ -1,0 +1,112 @@
+# Source and licence register. Retrieved 2026-12-23 (UTC).
+# Git commit URLs are immutable evidence links; web documentation is a dated snapshot.
+retrieved_on: '2026-12-23'
+sources:
+  - id: os_zoomstack_specification
+    title: OS Open Zoomstack technical specification
+    kind: documentation
+    url: https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification
+    ref: web page retrieved 2026-12-23; no revision identifier exposed
+    licence: documentation copyright; dataset licence is separately recorded below
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification
+    notes: The specification distinguishes 18 MVT layers from 21 GeoPackage layers.
+  - id: os_zoomstack_mvt_schema
+    title: OS Open Zoomstack vector tiles schema
+    kind: documentation
+    url: https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/vector-tiles-schema
+    ref: web page retrieved 2026-12-23; no revision identifier exposed
+    licence: documentation copyright; dataset licence is separately recorded below
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://docs.os.uk/os-downloads/products/maps-and-imagery-portfolio/os-open-zoomstack/os-open-zoomstack-technical-specification/vector-tiles-schema
+  - id: os_zoomstack_mbtiles
+    title: OS Open Zoomstack vector tile MBTiles
+    kind: dataset
+    url: https://api.os.uk/downloads/v1/products/OpenZoomstack/downloads?area=GB&format=Vector%20Tiles&subformat=%28MBTiles%29&redirect
+    ref: '2026-12'
+    licence: Open Government Licence v3.0; verify release-specific licence file and attribution in downloaded package
+    access_status: official_release_downloaded_locally; bounded_sample_inspected
+    evidence_status: verified_api_metadata_and_18_sample_tiles
+    evidence_url: https://api.os.uk/downloads/v1/products/OpenZoomstack
+    attribution_template: Contains OS data © Crown copyright [and database right] [year].
+    attribution_evidence_url: https://www.ordnancesurvey.co.uk/customers/public-sector/public-sector-licensing/copyright-acknowledgments
+    attribution_status: official_OS_OpenData_template; exact_release_notice_unverified_until_package_licence_read
+    notes: The official API reports version 2026-12 and offers only GB as an area. The download endpoint redirects to a short-lived signed URL; do not record that URL. The local file was 2,860,400,640 bytes with SHA-256 d5e96371cbcaf68db1cd2cfe1b98f2f1da67edbe2b104b08ef16896629c79308. Eighteen fixed sample tiles were inspected; see os-observations.json. No official small downloadable MVT subset was found.
+  - id: os_zoomstack_official_styles
+    title: OS Open Zoomstack Stylesheets
+    kind: style_reference
+    url: https://github.com/OrdnanceSurvey/OS-Open-Zoomstack-Stylesheets
+    ref: d23143b4a36435680eda99b4febb3187398f594f
+    licence: Open Government Licence v3.0 (repository LICENSE.txt)
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://github.com/OrdnanceSurvey/OS-Open-Zoomstack-Stylesheets/blob/d23143b4a36435680eda99b4febb3187398f594f/LICENSE.txt
+    notes: Reference for original cartographic intention; not an OMT schema contract.
+  - id: omt_published_schema
+    title: OpenMapTiles published vector tile schema
+    kind: documentation
+    url: https://openmaptiles.org/docs/schema/
+    ref: web page retrieved 2026-12-23; see pinned implementation below
+    licence: schema design CC BY 4.0; attribution required
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://openmaptiles.org/docs/schema/
+  - id: omt_implementation
+    title: OpenMapTiles implementation layer YAML, SQL and mappings
+    kind: implementation
+    url: https://github.com/openmaptiles/openmaptiles
+    ref: 2926ede4962a867088218c10f7c00ad1537b259b
+    licence: code BSD 3-Clause; schema design CC BY 4.0; preserve attribution
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/LICENSE.md
+  - id: openfreemap_styles
+    title: OpenFreeMap style sources and assets
+    kind: styles
+    url: https://github.com/hyperknot/openfreemap-styles
+    ref: 006ea5796803ba2df4330888836cb0a8f17473b4
+    licence: repository MIT; Bright and Liberty code BSD 3-Clause and design CC BY 4.0; Positron code BSD 3-Clause, design CC BY 4.0 with CartoDB Basemaps CC BY 3.0 ancestry; fonts and icons have separate terms
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/LICENSE.md
+    notes: Selected real styles are Positron and Liberty; style resource URLs are audited separately.
+  - id: openfreemap_positron_style
+    title: OpenFreeMap Positron style JSON
+    kind: style_json
+    url: https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/styles/positron/style.json
+    ref: 006ea5796803ba2df4330888836cb0a8f17473b4:styles/positron/style.json
+    licence: code BSD 3-Clause; design CC BY 4.0 with CartoDB Basemaps CC BY 3.0 ancestry (see project LICENSE.md)
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/LICENSE.md
+  - id: openfreemap_liberty_style
+    title: OpenFreeMap Liberty style JSON
+    kind: style_json
+    url: https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/styles/liberty/style.json
+    ref: 006ea5796803ba2df4330888836cb0a8f17473b4:styles/liberty/style.json
+    licence: code BSD 3-Clause; design CC BY 4.0 (see project LICENSE.md)
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/LICENSE.md
+  - id: openfreemap_service
+    title: OpenFreeMap public service and Terms of Service
+    kind: service_terms
+    url: https://openfreemap.org/tos/
+    ref: Terms last updated 2026-12-19; service repository 61665045069e0dc4ad581ec88ab4a32aa57f5596
+    licence: public service terms; OSM data licensing and style asset licensing are separate
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://openfreemap.org/tos/
+    notes: Terms bar automated collection except specified offline downloads; each offline download must stay within 3,000 tiles, 50 MB and four parallel requests, with a unique User-Agent. Obtain a compliant access route before sampling public hosted tiles.
+  - id: osm_data_licence
+    title: OpenStreetMap data copyright and licence
+    kind: licence
+    url: https://www.openstreetmap.org/copyright
+    ref: web page retrieved 2026-12-23
+    licence: Open Database Licence 1.0; attribution and share-alike may apply to derived databases
+    access_status: accessible
+    evidence_status: documented
+    evidence_url: https://www.openstreetmap.org/copyright
+    notes: Review the status of any persisted OSM-derived spatial matching output before release. Do not assume compatibility with OS OGL data.
