@@ -11,9 +11,10 @@
 
 ## Scope
 
-- 31 rendering layers (including a neutral background), using 12 observed OS source layers.
+- 32 rendering layers (including a neutral background), using 12 observed OS source layers.
 - Water, woodland, buildings, selected greenspaces and sites, national boundaries, rail, road classes, airport and railway station points, and selected names.
 - Local/minor/other road classes are rendered using native OS classes, not assigned an unproven OMT classification; road labels use observed names or numbers, not computed shield metadata.
+- The world-covering sea foundation remains below land. Bounded surface-water fills are drawn above ordinary feature geometry, while roads with a positive native drawing level are repeated above them to preserve the source's relative stacking; this treatment does not assert that every such segment is a bridge.
 - Selected green/education/medical categories are candidates, not definitive OMT classes. Public parks follow the separate draft park candidate even though the crosswalk's park presence is blocked.
 - Deliberately excluded: undocumented or unestablished equivalents such as unclassified urban areas, foreshore, contours, power lines, national park geometries, waterlines, guided busway, unmatched greenspace types, unmatched POIs and names. A blank background does not imply the complete source has no other features.
 - Colours, widths and label sizes are a neutral diagnostic cartography, not copied from an existing style.

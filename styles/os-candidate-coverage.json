@@ -50,22 +50,6 @@
       }
     },
     {
-      "id": "surface-water",
-      "type": "fill",
-      "source": "zoomstack",
-      "source-layer": "surfacewater",
-      "metadata": {
-        "map-translator:crosswalk": [
-          "CW-117"
-        ],
-        "map-translator:evidence": "provisional_candidate"
-      },
-      "paint": {
-        "fill-color": "#cbdde8",
-        "fill-outline-color": "#cbdde8"
-      }
-    },
-    {
       "id": "woodland",
       "type": "fill",
       "source": "zoomstack",
@@ -734,6 +718,170 @@
           2
         ],
         "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "surface-water",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "surfacewater",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-117"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "fill-color": "#cbdde8",
+        "fill-outline-color": "#cbdde8"
+      }
+    },
+    {
+      "id": "raised-road-levels",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-061",
+          "CW-062",
+          "CW-065",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Positive native drawing level only; this does not classify the road as a bridge."
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "literal",
+            [
+              "Motorway",
+              "Primary",
+              "A Road",
+              "B Road",
+              "Minor",
+              "Local",
+              "Restricted"
+            ]
+          ]
+        ],
+        [
+          ">",
+          [
+            "coalesce",
+            [
+              "get",
+              "level"
+            ],
+            0
+          ],
+          0
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway",
+          "#c9a477",
+          "Primary",
+          "#d9bfa0",
+          "A Road",
+          "#d9bfa0",
+          "B Road",
+          "#c7c0b3",
+          "#aaaeb1"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "Motorway",
+            1.5,
+            "Primary",
+            1.1,
+            "A Road",
+            0.9,
+            "B Road",
+            0.65,
+            "Minor",
+            0.4,
+            "Local",
+            0.3,
+            0.25
+          ],
+          14,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "Motorway",
+            4.7,
+            "Primary",
+            3.8,
+            "A Road",
+            3.2,
+            "B Road",
+            2.5,
+            "Minor",
+            1.8,
+            "Local",
+            1.5,
+            1.15
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "Motorway",
+            12,
+            "Primary",
+            10,
+            "A Road",
+            9,
+            "B Road",
+            7,
+            "Minor",
+            5,
+            "Local",
+            4,
+            3
+          ]
+        ]
       }
     },
     {

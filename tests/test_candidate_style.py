@@ -1,0 +1,59 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_styles():
+    style = json.loads((ROOT / "styles/os-candidate-coverage.json").read_text())
+    html = (ROOT / "styles/os-candidate-coverage.html").read_text()
+    match = re.search(
+        r'<script id="style-data" type="application/json">(.*?)</script>',
+        html,
+        re.DOTALL,
+    )
+    if not match:
+        raise AssertionError("embedded candidate style not found")
+    return style, json.loads(match.group(1))
+
+
+class CandidateStyleOrderTests(unittest.TestCase):
+    def test_surface_water_sits_above_ordinary_geometry(self):
+        for style in load_styles():
+            order = {layer["id"]: index for index, layer in enumerate(style["layers"])}
+
+            self.assertLess(order["sea"], order["woodland"])
+            for layer_id in (
+                "woodland",
+                "public-parks",
+                "cemeteries",
+                "sports-grounds",
+                "education-sites",
+                "medical-sites",
+                "buildings",
+                "national-boundary",
+                "rail",
+                "road-motorway",
+            ):
+                self.assertLess(order[layer_id], order["surface-water"])
+
+            self.assertLess(order["surface-water"], order["raised-road-levels"])
+            self.assertLess(order["raised-road-levels"], order["road-names"])
+
+    def test_raised_overlay_uses_level_without_claiming_bridge_semantics(self):
+        for style in load_styles():
+            layer = next(
+                layer for layer in style["layers"] if layer["id"] == "raised-road-levels"
+            )
+            self.assertIn("level", json.dumps(layer["filter"]))
+            self.assertIn(
+                "does not classify the road as a bridge",
+                layer["metadata"]["map-translator:note"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
