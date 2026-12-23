@@ -1,0 +1,1287 @@
+{
+  "version": 8,
+  "name": "OS Zoomstack candidate coverage",
+  "metadata": {
+    "map-translator:purpose": "Diagnostic display of candidate crosswalk predicates directly from OS MVT, not a converted OpenMapTiles style.",
+    "map-translator:evidence": "Phase 1 candidate only; no spatial validation performed.",
+    "map-translator:release": "2026-12",
+    "map-translator:excluded": "Unsupported or unestablished classes: urban areas, foreshore, contours, electricity transmission, national parks, waterlines, guided busway, other greenspace types, unmatched POIs and names. No synthetic attributes.",
+    "map-translator:source-config": "Replace the example zoomstack Martin source ID with the actual served OS source ID."
+  },
+  "center": [
+    -0.125,
+    51.52
+  ],
+  "zoom": 13,
+  "sources": {
+    "zoomstack": {
+      "type": "vector",
+      "tiles": [
+        "http://127.0.0.1:3000/zoomstack/{z}/{x}/{y}"
+      ],
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown copyright and database right 2026."
+    }
+  },
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#f6f5f0"
+      }
+    },
+    {
+      "id": "sea",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sea",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-117"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "fill-color": "#cbdde8",
+        "fill-outline-color": "#cbdde8"
+      }
+    },
+    {
+      "id": "surface-water",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "surfacewater",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-117"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "fill-color": "#cbdde8",
+        "fill-outline-color": "#cbdde8"
+      }
+    },
+    {
+      "id": "woodland",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "woodland",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-021"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "fill-color": "#c4d9c0",
+        "fill-outline-color": "#c4d9c0"
+      }
+    },
+    {
+      "id": "public-parks",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "public_park_candidate"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Provisional draft rule; crosswalk park presence remains blocked pending validation."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Public Park Or Garden"
+      ],
+      "paint": {
+        "fill-color": "#d7e5cd",
+        "fill-outline-color": "#b9ccb2"
+      }
+    },
+    {
+      "id": "cemeteries",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-024"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Cemetery"
+      ],
+      "paint": {
+        "fill-color": "#d8e1cf",
+        "fill-outline-color": "#bfcdb9"
+      }
+    },
+    {
+      "id": "sports-grounds",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-026"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "General OS sports grounds; not asserted to be OMT pitches."
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "literal",
+          [
+            "Playing Field",
+            "Other Sports Facility"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#dee7d4",
+        "fill-outline-color": "#cad9bd"
+      }
+    },
+    {
+      "id": "education-sites",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sites",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-028"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Education, not necessarily school."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Education"
+      ],
+      "paint": {
+        "fill-color": "#e8dccb",
+        "fill-outline-color": "#d8c8b4"
+      }
+    },
+    {
+      "id": "medical-sites",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sites",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-025"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Medical care, not necessarily hospital."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Medical Care"
+      ],
+      "paint": {
+        "fill-color": "#e7d9de",
+        "fill-outline-color": "#d6bdc5"
+      }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "buildings",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-110"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "fill-color": "#c6c3be",
+        "fill-outline-color": "#aeaca7"
+      }
+    },
+    {
+      "id": "national-boundary",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "boundaries",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-008"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "National"
+      ],
+      "paint": {
+        "line-color": "#85849b",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          14,
+          1.3,
+          19,
+          1.8
+        ],
+        "line-dasharray": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "id": "rail",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-066"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "literal",
+          [
+            "Multi Track",
+            "Single Track",
+            "Narrow Gauge"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#777a80",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.5,
+          14,
+          1.5,
+          19,
+          2.4
+        ],
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "rail-tunnels",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-058",
+          "CW-066"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnel"
+      ],
+      "paint": {
+        "line-color": "#92959a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.3,
+          14,
+          1.1,
+          19,
+          1.8
+        ],
+        "line-dasharray": [
+          1,
+          2
+        ],
+        "line-opacity": 0.75
+      }
+    },
+    {
+      "id": "road-restricted",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-062",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Restricted"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#aaaeb1",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.25,
+          14,
+          1.15,
+          19,
+          3
+        ]
+      }
+    },
+    {
+      "id": "road-local",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-062",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Local"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#aaaeb1",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.3,
+          14,
+          1.5,
+          19,
+          4
+        ]
+      }
+    },
+    {
+      "id": "road-minor",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-062",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Minor"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#aaaeb1",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.4,
+          14,
+          1.8,
+          19,
+          5
+        ]
+      }
+    },
+    {
+      "id": "road-b-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-062",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "B Road"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#c7c0b3",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.65,
+          14,
+          2.5,
+          19,
+          7
+        ]
+      }
+    },
+    {
+      "id": "road-a-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-060",
+          "CW-062",
+          "CW-067",
+          "CW-069",
+          "CW-071",
+          "CW-074"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "A Road"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#d9bfa0",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.9,
+          14,
+          3.2,
+          19,
+          9
+        ]
+      }
+    },
+    {
+      "id": "road-primary",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-065"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Primary"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#d9bfa0",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.1,
+          14,
+          3.8,
+          19,
+          10
+        ]
+      }
+    },
+    {
+      "id": "road-motorway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-061"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Motorway"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#c9a477",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.5,
+          14,
+          4.7,
+          19,
+          12
+        ]
+      }
+    },
+    {
+      "id": "road-tunnels",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-058"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnels"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#aaaeb1",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.45,
+          14,
+          2,
+          19,
+          5
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "road-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-087",
+          "CW-094"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native name/reference only, no inferred shields, network, or rank."
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "literal",
+            [
+              "Motorway",
+              "Primary",
+              "A Road",
+              "B Road",
+              "Minor",
+              "Local",
+              "Restricted",
+              "Tunnels"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "all",
+            [
+              "has",
+              "name"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "name"
+              ],
+              ""
+            ]
+          ],
+          [
+            "all",
+            [
+              "has",
+              "number"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "number"
+              ],
+              ""
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 11,
+      "layout": {
+        "symbol-placement": "line",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-field": [
+          "case",
+          [
+            "all",
+            [
+              "has",
+              "name"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "name"
+              ],
+              ""
+            ]
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "number"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          9,
+          16,
+          12
+        ],
+        "symbol-spacing": 300
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "airport-points",
+      "type": "circle",
+      "source": "zoomstack",
+      "source-layer": "airports",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-002",
+          "CW-045"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": "#6c8499",
+        "circle-stroke-color": "#f6f5f0",
+        "circle-stroke-width": 1
+      }
+    },
+    {
+      "id": "airport-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "airports",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-002",
+          "CW-045"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          1.1
+        ],
+        "text-anchor": "top"
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "station-points",
+      "type": "circle",
+      "source": "zoomstack",
+      "source-layer": "railwaystations",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-047"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Railway Station"
+      ],
+      "paint": {
+        "circle-radius": 3,
+        "circle-color": "#777a80",
+        "circle-stroke-color": "#f6f5f0",
+        "circle-stroke-width": 1
+      }
+    },
+    {
+      "id": "station-labels",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "railwaystations",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-047",
+          "CW-048"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Railway Station"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 10,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ]
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "water-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-097"
+        ],
+        "map-translator:evidence": "provisional_candidate"
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Water"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11
+      },
+      "paint": {
+        "text-color": "#4d7186",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "place-country",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-034",
+          "CW-038"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native place category, no inferred ranking."
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Country"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 16
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "place-city",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-032",
+          "CW-038"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native place category, no inferred ranking."
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "City"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 15
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "place-town",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-036",
+          "CW-038"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native place category, no inferred ranking."
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Town"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 13
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "place-village",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "metadata": {
+        "map-translator:crosswalk": [
+          "CW-037",
+          "CW-038"
+        ],
+        "map-translator:evidence": "provisional_candidate",
+        "map-translator:note": "Native place category, no inferred ranking."
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Village"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11
+      },
+      "paint": {
+        "text-color": "#41454c",
+        "text-halo-color": "#f6f5f0",
+        "text-halo-width": 1.25
+      }
+    }
+  ]
+}
