@@ -4,3 +4,4 @@
 - OS water bodies are much more complete - mapped extends for smaller streams where OS only carries a centreline
 - OpenStreetMap tiles seem to implement rounder road geometries - OS look more segmented
 - footpaths/minor ways don't seem to be picked up - either missing from the OS zoomestack vectors or perhaps not yet mapped in our translation
+- OS airports are not reflected, missing both land use polygons and airfield detail
