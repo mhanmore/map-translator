@@ -9,7 +9,10 @@
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f6f5f0;font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202b35}
-#map{position:fixed;inset:0;width:100%;height:100%}
+#map,#comparison-map{position:fixed;top:0;bottom:0;left:0;right:0}
+#comparison-map{display:none;left:50%;border-left:2px solid rgba(32,43,53,.65)}
+body.compare #map{right:50%}
+body.compare #comparison-map{display:block}
 #map .maplibregl-ctrl-top-right{top:calc(10px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right))}
 #map .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
 #map .maplibregl-ctrl-bottom-left{bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left)}
@@ -29,14 +32,24 @@ select{appearance:none;display:block;width:100%;font:inherit;font-size:16px;bord
 .status[hidden]{display:none}
 .swatch{width:12px;height:12px;display:inline-block;border:1px solid #657783;border-radius:3px;margin-right:8px;flex-shrink:0}
 .group{display:flex;align-items:center;gap:3px}
+.reference-label{display:none;position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));background:rgba(255,255,255,.92);border:1px solid #d5dadf;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:650;pointer-events:none}
+body.compare .reference-label{display:block}
 </style>
 </head>
 <body>
 <div id="map" aria-label="Interactive map showing OS Open Zoomstack candidate feature coverage"></div>
+<div id="comparison-map" aria-label="Native OpenFreeMap Liberty reference map"></div>
+<div class="reference-label">Native Liberty · OpenFreeMap/OSM</div>
 <details class="panel" id="panel">
 <summary>OS candidate coverage</summary>
 <div class="content">
 <p>Provisional feature types only. Public OS tiles; release not advertised.</p>
+<label for="style" class="field">Map style</label>
+<select id="style">
+<option value="os-candidate-coverage.json">Candidate coverage</option>
+<option value="OS-liberty.json">Liberty adaptation</option>
+</select>
+<label><span>Side-by-side native Liberty</span><input type="checkbox" id="compare"></label>
 <label for="sample" class="field">Test area</label>
 <select id="sample">
 <option value="london">Central London</option>
@@ -62,15 +75,18 @@ select{appearance:none;display:block;width:100%;font:inherit;font-size:16px;bord
 <script id="style-data" type="application/json">{"version":8,"name":"OS Zoomstack candidate coverage","metadata":{"map-translator:purpose":"Diagnostic display of candidate crosswalk predicates directly from OS MVT, not a converted OpenMapTiles style.","map-translator:evidence":"Phase 1 candidate only; no spatial validation performed.","map-translator:release":"Public mirror: release not advertised; style based on 2026-12 observations","map-translator:excluded":"Unsupported or unestablished classes: urban areas, foreshore, contours, electricity transmission, national parks, waterlines, guided busway, other greenspace types, unmatched POIs and names. No synthetic attributes.","map-translator:source-config":"Public Zoomstack vector tile mirror; interactive visual testing only."},"center":[-0.125,51.52],"zoom":13,"sources":{"zoomstack":{"type":"vector","tiles":["https://tileserver.interoperate.co.uk/data/osoz/{z}/{x}/{y}.pbf"],"minzoom":0,"maxzoom":14,"attribution":"Contains OS data © Crown copyright and database right · <a href=\"https://tileserver.interoperate.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Interoperate</a>"}},"glyphs":"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf","layers":[{"id":"background","type":"background","paint":{"background-color":"#f6f5f0"}},{"id":"sea","type":"fill","source":"zoomstack","source-layer":"sea","metadata":{"map-translator:crosswalk":["CW-117"],"map-translator:evidence":"provisional_candidate"},"paint":{"fill-color":"#cbdde8","fill-outline-color":"#cbdde8"}},{"id":"woodland","type":"fill","source":"zoomstack","source-layer":"woodland","metadata":{"map-translator:crosswalk":["CW-021"],"map-translator:evidence":"provisional_candidate"},"paint":{"fill-color":"#c4d9c0","fill-outline-color":"#c4d9c0"}},{"id":"public-parks","type":"fill","source":"zoomstack","source-layer":"greenspaces","metadata":{"map-translator:crosswalk":["public_park_candidate"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Provisional draft rule; crosswalk park presence remains blocked pending validation."},"filter":["==",["get","type"],"Public Park Or Garden"],"paint":{"fill-color":"#d7e5cd","fill-outline-color":"#b9ccb2"}},{"id":"cemeteries","type":"fill","source":"zoomstack","source-layer":"greenspaces","metadata":{"map-translator:crosswalk":["CW-024"],"map-translator:evidence":"provisional_candidate"},"filter":["==",["get","type"],"Cemetery"],"paint":{"fill-color":"#d8e1cf","fill-outline-color":"#bfcdb9"}},{"id":"sports-grounds","type":"fill","source":"zoomstack","source-layer":"greenspaces","metadata":{"map-translator:crosswalk":["CW-026"],"map-translator:evidence":"provisional_candidate","map-translator:note":"General OS sports grounds; not asserted to be OMT pitches."},"filter":["in",["get","type"],["literal",["Playing Field","Other Sports Facility"]]],"paint":{"fill-color":"#dee7d4","fill-outline-color":"#cad9bd"}},{"id":"education-sites","type":"fill","source":"zoomstack","source-layer":"sites","metadata":{"map-translator:crosswalk":["CW-028"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Education, not necessarily school."},"filter":["==",["get","type"],"Education"],"paint":{"fill-color":"#e8dccb","fill-outline-color":"#d8c8b4"}},{"id":"medical-sites","type":"fill","source":"zoomstack","source-layer":"sites","metadata":{"map-translator:crosswalk":["CW-025"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Medical care, not necessarily hospital."},"filter":["==",["get","type"],"Medical Care"],"paint":{"fill-color":"#e7d9de","fill-outline-color":"#d6bdc5"}},{"id":"buildings","type":"fill","source":"zoomstack","source-layer":"buildings","metadata":{"map-translator:crosswalk":["CW-110"],"map-translator:evidence":"provisional_candidate"},"paint":{"fill-color":"#c6c3be","fill-outline-color":"#aeaca7"}},{"id":"national-boundary","type":"line","source":"zoomstack","source-layer":"boundaries","metadata":{"map-translator:crosswalk":["CW-008"],"map-translator:evidence":"provisional_candidate"},"filter":["==",["get","type"],"National"],"paint":{"line-color":"#85849b","line-width":["interpolate",["linear"],["zoom"],6,0.5,14,1.3,19,1.8],"line-dasharray":[4,3]}},{"id":"rail","type":"line","source":"zoomstack","source-layer":"rail","metadata":{"map-translator:crosswalk":["CW-066"],"map-translator:evidence":"provisional_candidate"},"filter":["in",["get","type"],["literal",["Multi Track","Single Track","Narrow Gauge"]]],"paint":{"line-color":"#777a80","line-width":["interpolate",["linear"],["zoom"],6,0.5,14,1.5,19,2.4],"line-dasharray":[3,2]}},{"id":"rail-tunnels","type":"line","source":"zoomstack","source-layer":"rail","metadata":{"map-translator:crosswalk":["CW-058","CW-066"],"map-translator:evidence":"provisional_candidate"},"filter":["==",["get","type"],"Tunnel"],"paint":{"line-color":"#92959a","line-width":["interpolate",["linear"],["zoom"],6,0.3,14,1.1,19,1.8],"line-dasharray":[1,2],"line-opacity":0.75}},{"id":"road-restricted","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-062","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Restricted"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#aaaeb1","line-width":["interpolate",["linear"],["zoom"],6,0.25,14,1.15,19,3]}},{"id":"road-local","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-062","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Local"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#aaaeb1","line-width":["interpolate",["linear"],["zoom"],6,0.3,14,1.5,19,4]}},{"id":"road-minor","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-062","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Minor"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#aaaeb1","line-width":["interpolate",["linear"],["zoom"],6,0.4,14,1.8,19,5]}},{"id":"road-b-road","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-062","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"B Road"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#c7c0b3","line-width":["interpolate",["linear"],["zoom"],6,0.65,14,2.5,19,7]}},{"id":"road-a-road","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-062","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"A Road"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#d9bfa0","line-width":["interpolate",["linear"],["zoom"],6,0.9,14,3.2,19,9]}},{"id":"road-primary","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-065"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Primary"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#d9bfa0","line-width":["interpolate",["linear"],["zoom"],6,1.1,14,3.8,19,10]}},{"id":"road-motorway","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-061"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Motorway"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#c9a477","line-width":["interpolate",["linear"],["zoom"],6,1.5,14,4.7,19,12]}},{"id":"road-tunnels","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-058"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native OS class only. Line width is diagnostic, not equivalent OMT hierarchy."},"filter":["==",["get","type"],"Tunnels"],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#aaaeb1","line-width":["interpolate",["linear"],["zoom"],6,0.45,14,2,19,5],"line-dasharray":[2,2],"line-opacity":0.8}},{"id":"surface-water","type":"fill","source":"zoomstack","source-layer":"surfacewater","metadata":{"map-translator:crosswalk":["CW-117"],"map-translator:evidence":"provisional_candidate"},"paint":{"fill-color":"#cbdde8","fill-outline-color":"#cbdde8"}},{"id":"raised-road-levels","type":"line","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-060","CW-061","CW-062","CW-065","CW-067","CW-069","CW-071","CW-074"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Positive native drawing level only; this does not classify the road as a bridge."},"filter":["all",["in",["get","type"],["literal",["Motorway","Primary","A Road","B Road","Minor","Local","Restricted"]]],[">",["coalesce",["get","level"],0],0]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":["match",["get","type"],"Motorway","#c9a477","Primary","#d9bfa0","A Road","#d9bfa0","B Road","#c7c0b3","#aaaeb1"],"line-width":["interpolate",["linear"],["zoom"],6,["match",["get","type"],"Motorway",1.5,"Primary",1.1,"A Road",0.9,"B Road",0.65,"Minor",0.4,"Local",0.3,0.25],14,["match",["get","type"],"Motorway",4.7,"Primary",3.8,"A Road",3.2,"B Road",2.5,"Minor",1.8,"Local",1.5,1.15],19,["match",["get","type"],"Motorway",12,"Primary",10,"A Road",9,"B Road",7,"Minor",5,"Local",4,3]]}},{"id":"road-names","type":"symbol","source":"zoomstack","source-layer":"roads","metadata":{"map-translator:crosswalk":["CW-087","CW-094"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native name/reference only, no inferred shields, network, or rank."},"filter":["all",["in",["get","type"],["literal",["Motorway","Primary","A Road","B Road","Minor","Local","Restricted","Tunnels"]]],["any",["all",["has","name"],["!=",["get","name"],""]],["all",["has","number"],["!=",["get","number"],""]]]],"minzoom":11,"layout":{"symbol-placement":"line","text-font":["Noto Sans Regular"],"text-field":["case",["all",["has","name"],["!=",["get","name"],""]],["get","name"],["get","number"]],"text-size":["interpolate",["linear"],["zoom"],11,9,16,12],"symbol-spacing":300},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"airport-points","type":"circle","source":"zoomstack","source-layer":"airports","metadata":{"map-translator:crosswalk":["CW-002","CW-045"],"map-translator:evidence":"provisional_candidate"},"paint":{"circle-radius":3,"circle-color":"#6c8499","circle-stroke-color":"#f6f5f0","circle-stroke-width":1}},{"id":"airport-names","type":"symbol","source":"zoomstack","source-layer":"airports","metadata":{"map-translator:crosswalk":["CW-002","CW-045"],"map-translator:evidence":"provisional_candidate"},"filter":["all",["has","name"],["!=",["get","name"],""]],"layout":{"text-field":["get","name"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.1],"text-anchor":"top"},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"station-points","type":"circle","source":"zoomstack","source-layer":"railwaystations","metadata":{"map-translator:crosswalk":["CW-047"],"map-translator:evidence":"provisional_candidate"},"filter":["==",["get","type"],"Railway Station"],"paint":{"circle-radius":3,"circle-color":"#777a80","circle-stroke-color":"#f6f5f0","circle-stroke-width":1}},{"id":"station-labels","type":"symbol","source":"zoomstack","source-layer":"railwaystations","metadata":{"map-translator:crosswalk":["CW-047","CW-048"],"map-translator:evidence":"provisional_candidate"},"filter":["all",["==",["get","type"],"Railway Station"],["all",["has","name"],["!=",["get","name"],""]]],"layout":{"text-field":["get","name"],"text-font":["Noto Sans Regular"],"text-size":10,"text-anchor":"top","text-offset":[0,0.9]},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"water-names","type":"symbol","source":"zoomstack","source-layer":"names","metadata":{"map-translator:crosswalk":["CW-097"],"map-translator:evidence":"provisional_candidate"},"filter":["all",["==",["get","type"],"Water"],["all",["has","name1"],["!=",["get","name1"],""]]],"layout":{"text-field":["get","name1"],"text-font":["Noto Sans Regular"],"text-size":11},"paint":{"text-color":"#4d7186","text-halo-color":"#f6f5f0","text-halo-width":1}},{"id":"place-country","type":"symbol","source":"zoomstack","source-layer":"names","metadata":{"map-translator:crosswalk":["CW-034","CW-038"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native place category, no inferred ranking."},"filter":["all",["==",["get","type"],"Country"],["all",["has","name1"],["!=",["get","name1"],""]]],"layout":{"text-field":["get","name1"],"text-font":["Noto Sans Regular"],"text-size":16},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"place-city","type":"symbol","source":"zoomstack","source-layer":"names","metadata":{"map-translator:crosswalk":["CW-032","CW-038"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native place category, no inferred ranking."},"filter":["all",["==",["get","type"],"City"],["all",["has","name1"],["!=",["get","name1"],""]]],"layout":{"text-field":["get","name1"],"text-font":["Noto Sans Regular"],"text-size":15},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"place-town","type":"symbol","source":"zoomstack","source-layer":"names","metadata":{"map-translator:crosswalk":["CW-036","CW-038"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native place category, no inferred ranking."},"filter":["all",["==",["get","type"],"Town"],["all",["has","name1"],["!=",["get","name1"],""]]],"layout":{"text-field":["get","name1"],"text-font":["Noto Sans Regular"],"text-size":13},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}},{"id":"place-village","type":"symbol","source":"zoomstack","source-layer":"names","metadata":{"map-translator:crosswalk":["CW-037","CW-038"],"map-translator:evidence":"provisional_candidate","map-translator:note":"Native place category, no inferred ranking."},"filter":["all",["==",["get","type"],"Village"],["all",["has","name1"],["!=",["get","name1"],""]]],"layout":{"text-field":["get","name1"],"text-font":["Noto Sans Regular"],"text-size":11},"paint":{"text-color":"#41454c","text-halo-color":"#f6f5f0","text-halo-width":1.25}}]}</script>
 <script type="module">
 const status = document.getElementById('status');
-let map, failed = false;
+let map, comparisonMap, maplibregl, failed = false, synchronising = false;
 const state = Object.fromEntries([...document.querySelectorAll('[data-group]')].map(e=>[e.dataset.group,e.checked]));
 const samples = {london:[-.125,51.52],manchester:[-2.28,53.44],york:[-1.08,53.96],brecon:[-3.465,51.94],forest:[-2.565,51.78],cornwall:[-5.06,50.125],cambridge:[.12,52.19]};
-const style = JSON.parse(document.getElementById('style-data').textContent);
+const initialStyle = JSON.parse(document.getElementById('style-data').textContent);
+const zoomstackSource = JSON.parse(JSON.stringify(initialStyle.sources.zoomstack));
+let style = initialStyle;
+let selectedStyle = 'os-candidate-coverage.json';
 function groupOf(layer){
  const s = layer['source-layer'];
  if(s==='buildings')return 'buildings';
  if(s==='sea'||s==='surfacewater'||layer.id==='water-names')return 'water';
- if(['woodland','greenspaces','sites'].includes(s))return 'green';
+ if(['woodland','greenspaces','sites','national_parks','urban_areas','foreshore'].includes(s))return 'green';
  if(s==='roads')return 'roads';
  if(s==='rail'||s==='railwaystations')return 'rail';
  return null;
@@ -83,16 +99,67 @@ function applyVisibility(){
  if(map.getLayer(layer.id))map.setLayoutProperty(layer.id,'visibility',visible?'visible':'none');
  }
 }
+function synchroniseMaps(source,target){
+ if(!target||synchronising)return;
+ synchronising=true;
+ target.jumpTo({center:source.getCenter(),zoom:source.getZoom(),bearing:source.getBearing(),pitch:source.getPitch()});
+ synchronising=false;
+}
 document.getElementById('groups').addEventListener('change',e=>{
  if(e.target.matches('[data-group]')){state[e.target.dataset.group]=e.target.checked;applyVisibility();}
 });
 document.getElementById('sample').addEventListener('change',e=>{
  if(map){map.jumpTo({center:samples[e.target.value],zoom:13});document.getElementById('panel').open=false;}
 });
+document.getElementById('compare').addEventListener('change',e=>{
+ if(!map){e.target.checked=false;return;}
+ document.body.classList.toggle('compare',e.target.checked);
+ if(e.target.checked&&!comparisonMap){
+  comparisonMap=new maplibregl.Map({container:'comparison-map',style:'https://tiles.openfreemap.org/styles/liberty',center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch(),maxZoom:20,attributionControl:true,pitchWithRotate:false,renderWorldCopies:false});
+  comparisonMap.setMaxPitch(0);
+  comparisonMap.on('move',()=>synchroniseMaps(comparisonMap,map));
+  comparisonMap.on('error',()=>{
+   status.hidden=false;
+   status.textContent='The native Liberty reference failed to load. Check internet access and try again.';
+  });
+ }else if(e.target.checked){
+  synchroniseMaps(map,comparisonMap);
+ }
+ requestAnimationFrame(()=>{map.resize();if(comparisonMap)comparisonMap.resize();});
+});
+document.getElementById('style').addEventListener('change',async e=>{
+ const selector=e.target;
+ const requested=selector.value;
+ selector.disabled=true;
+ status.hidden=false;
+ status.textContent='Loading style…';
+ try {
+  const next=requested==='os-candidate-coverage.json'
+   ? JSON.parse(JSON.stringify(initialStyle))
+   : await fetch(requested).then(response=>{
+      if(!response.ok)throw new Error(`Style request failed: ${response.status}`);
+      return response.json();
+     });
+  if(!next.sources?.zoomstack)throw new Error('Selected style has no Zoomstack source');
+  next.sources.zoomstack=JSON.parse(JSON.stringify(zoomstackSource));
+  style=next;
+  selectedStyle=requested;
+  failed=false;
+  map.setStyle(style);
+  map.once('style.load',()=>{applyVisibility();if(!failed)status.hidden=true;});
+ } catch(error) {
+  selector.value=selectedStyle;
+  status.hidden=false;
+  status.textContent='Unable to load the selected style. Serve this folder over HTTP and try again.';
+ } finally {
+  selector.disabled=false;
+ }
+});
 try {
- const maplibregl = await import('https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs');
+ maplibregl = await import('https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs');
  map = new maplibregl.Map({container:'map',style,center:samples.london,zoom:13,maxZoom:20,attributionControl:true,pitchWithRotate:false,renderWorldCopies:false});
  map.setMaxPitch(0);
+ map.on('move',()=>synchroniseMaps(map,comparisonMap));
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
  map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
  map.on('error',()=>{

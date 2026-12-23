@@ -1,0 +1,254 @@
+schema_version: 2
+rules_version: 1
+status: bounded_research_proposal
+source_dataset: OS Open Zoomstack MVT
+source_release: '2026-12'
+target_schema: OpenMapTiles
+evidence:
+  registry: research/sources.yml
+  source: research/os-sample-inventory.json
+  source_styles: research/os-style-dependencies.json
+  target: research/omt-requirements.json
+  target_styles: research/style-dependencies.json
+  decisions: research/phase-2-crosswalk.csv
+  original_decisions: research/crosswalk.csv
+  original_rules: rules/draft-mappings.yml
+  ref_sql: https://github.com/openmaptiles/openmaptiles/blob/2926ede4962a867088218c10f7c00ad1537b259b/layers/transportation_name/transportation_name.sql#L53-L60
+  ref_sql_sha256: 49b1383b0a70202c658dea84264a9b099fad995c98dd67faa5cce8a8290cc5b2
+crosswalk_key:
+  phase1_ref: Original CSV row including header as row 1. Join by rule_id for the original source, target and observation evidence.
+  os_road_context: Representative Road style layer IDs, including neighbouring families where a source equivalent is absent.
+  native_layer_zooms: Source layer followed by @ and sampled zooms with records in the 18-tile inventory. This does not establish type-specific coverage.
+  target_layers: Positron and Liberty layer IDs followed by @min..max, with an exclusive upper limit and blank for unbounded. Empty columns indicate no such use.
+  expression_role: Layer lists include exclusions and range endpoints. A literal in a predicate need not be a required value.
+  semantic_confidence: Confidence in the source fact or derivation, with none for an absent fact.
+  cartographic_confidence: Confidence in the documented style behaviour before rendering. No spatial match is implied.
+  impact: Relative effect on the selected GB basemap if the behaviour is lost. No coverage percentages are implied.
+
+# Scope and omissions apply to every rule unless a narrower condition is stated.
+scope:
+  native_zoom_inclusive: [0, 14]
+  source_selection: present_in_native_tile
+  overzoom: Reuse z14 data at higher display zooms.
+  geometry: Preserve MVT geometry kind, commands, clipping, extent and tile coordinates.
+  predicate: All conditions must match. Compare type strings exactly and require nonblank strings for copied names.
+  unknown: Omit unsupported features and absent fields. Never infer flags, aliases, ranking or classes from missing data.
+  provenance: Keep original input and record tile, layer, feature index, source ID and rule separately from public target fields.
+  confidence: Candidate decisions from source observations and pinned implementations, pending geographic validation.
+profiles:
+  strict: Only supported source facts and geometry. The sample converter implements the rules marked sample.
+  illustrative: Separate opt-in cartographic experiment. Never merge synthetic values into strict output or analytical data.
+  adapted_style: Separate opt-in depiction requiring modified style layers. No unchanged-style compatibility claim.
+  withheld: No emission. Resolve the listed condition before reconsidering.
+routes:
+  B: Tile-local candidate for the unchanged target styles.
+  A: Additional native attributes or style adaptation for depiction.
+  C: Source-level information or further evidence required.
+  deferred: Await empirical review before choosing an architecture.
+
+rules:
+  - id: sea_polygon
+    draft_id: sea_water_candidate
+    evidence: [CW-117, CW-096]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: sea, geometry: Polygon}
+    target: {layer: water, fields: {}}
+    loss: No ocean class or crossing state. Check coastal clipping and overlaps.
+  - id: surfacewater_polygon
+    draft_id: surface_water_candidate
+    evidence: [CW-117, CW-096]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: surfacewater, geometry: Polygon}
+    target: {layer: water, fields: {}}
+    loss: Water type, outline and covered-water exclusion remain unresolved.
+  - id: woodland_polygon
+    draft_id: woodland_landcover_candidate
+    evidence: [CW-111, CW-021]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: woodland, geometry: Polygon}
+    target: {layer: landcover, fields: {class: wood}}
+    loss: Broad cover only. Positron starts its wood fill at z10.
+  - id: building_footprint
+    draft_id: building_geometry_candidate
+    evidence: [CW-110, CW-014, CW-015, CW-016]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: buildings, geometry: Polygon}
+    target: {layer: building, fields: {}}
+    loss: No height, base or part suppression. Liberty switches from fill to extrusion at z14.
+  - id: named_city
+    evidence: [CW-113, CW-032, CW-038, CW-031]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: names, geometry: Point, type: City, nonblank: name1}
+    target: {layer: place, fields: {class: city, name: {copy: name1}}}
+    loss: Capital points excluded. Ordinary city branch accepts missing capital.
+  - id: named_country
+    evidence: [CW-113, CW-034, CW-038, CW-042, CW-043, CW-044]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: names, geometry: Point, type: Country, nonblank: name1}
+    target: {layer: place, fields: {class: country, name: {copy: name1}}}
+    loss: Rank absent, so neither target labels these points. Check political granularity.
+  - id: named_town
+    evidence: [CW-113, CW-036, CW-038, CW-041]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: names, geometry: Point, type: Town, nonblank: name1}
+    target: {layer: place, fields: {class: town, name: {copy: name1}}}
+    loss: Primary label only. Both styles start town labels at z6.
+  - id: named_village
+    evidence: [CW-113, CW-037, CW-038, CW-041]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: names, geometry: Point, type: Village, nonblank: name1}
+    target: {layer: place, fields: {class: village, name: {copy: name1}}}
+    loss: Hamlet excluded despite shared Road styling. Target village labels start at z9.
+  - id: named_water
+    evidence: [CW-118, CW-097, CW-100, CW-103]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: names, geometry: Point, type: Water, nonblank: name1}
+    target: {layer: water_name, fields: {name: {copy: name1}}}
+    loss: No water class, line association or centreline placement.
+  - id: named_airport
+    evidence: [CW-107, CW-002, CW-001]
+    profile: strict
+    status: sample
+    route: B
+    source: {layer: airports, geometry: Point, nonblank: name}
+    target: {layer: aerodrome_label, fields: {name: {copy: name}}}
+    loss: Both target airport layers require iata, so these points remain unlabelled.
+
+  # The remaining proposals are independent of the sample implementation.
+  - id: national_park_polygon
+    evidence: [CW-030]
+    profile: strict
+    status: proposed
+    route: B
+    source: {layer: national_parks, geometry: Polygon}
+    target: {layer: park, fields: {}}
+    loss: Both styles accept polygons. Check boundary generalisation and the Road cut-off at z12.
+  - id: cemetery_polygon
+    evidence: [CW-024, CW-112]
+    profile: strict
+    status: proposed
+    route: B
+    source: {layer: greenspaces, geometry: Polygon, type: Cemetery}
+    target: {layer: landuse, fields: {class: cemetery}}
+    loss: Liberty only. Match the observed spelling, without guessing undocumented aliases.
+  - id: motorway_line
+    evidence: [CW-061, CW-115, CW-077]
+    profile: strict
+    status: proposed
+    route: B
+    source: {layer: roads, geometry: LineString, type: Motorway}
+    target: {layer: transportation, fields: {class: motorway}}
+    loss: Ordinary motorway treatment can overstate ramps and misorder elevated segments.
+  - id: tunnel_attribute
+    evidence: [CW-058, CW-066, CW-115]
+    profile: strict
+    status: proposed
+    route: B
+    source_any:
+      - {layer: roads, geometry: LineString, type: Tunnels}
+      - {layer: rail, geometry: LineString, type: Tunnel}
+    requires: Independently supported transportation class for this segment.
+    target: {layer: transportation, fields: {brunnel: tunnel}}
+    loss: Tunnel types can replace the ordinary type. Withhold unclassified segments.
+  - id: reference_length
+    evidence: [CW-094, CW-095, CW-091, CW-092, CW-093, CW-116]
+    profile: strict
+    status: proposed
+    route: B
+    source: {layer: roads, geometry: LineString, nonblank: number}
+    requires: A separately validated, formatted nonblank ref and a suitable label line.
+    target: {layer: transportation_name, fields: {ref_length: {character_length: ref}}}
+    unknown: Omit ref_length for absent or empty ref. Do not copy unverified number or generate network.
+    loss: Pinned SQL falls back to road for a nonempty ref without network. Both non-US filters accept missing network and require length at most six.
+    tests:
+      - {ref: '', expected: omit}
+      - {ref: 'Å1', expected: 2}
+      - {ref: 'A12345', expected: 6}
+      - {ref: 'A123456', expected: 7, shield_eligible: false}
+
+  - id: public_park_candidate
+    evidence: [CW-030]
+    profile: illustrative
+    status: proposed
+    route: B
+    source: {layer: greenspaces, geometry: Polygon, type: Public Park Or Garden}
+    target: {layer: park, fields: {}}
+    loss: Polygon filters accept gardens, but the protected-area meaning is unverified. Check overlap with national parks.
+  - id: nominal_extrusion
+    evidence: [CW-110, CW-014, CW-015, CW-016]
+    profile: illustrative
+    status: proposed
+    route: A
+    source: {layer: buildings, geometry: Polygon}
+    target: {layer: building, fields: {}}
+    style_only:
+      style: liberty
+      layer_id: building-3d
+      minzoom: 14
+      paint:
+        fill-extrusion-height: [interpolate, [linear], [zoom], 14, 0, 15, 8]
+        fill-extrusion-base: 0
+    loss: Road and Outdoor supply nominal height by zoom. Ground base is illustrative. No height fields are written.
+  - id: relative_order
+    evidence: [CW-057, CW-115]
+    profile: adapted_style
+    status: proposed
+    route: A
+    source: {layer: roads, geometry: LineString, integer_level_in: [0, 1, 2]}
+    target: {layer: transportation, fields: {os_level: {copy: level}}}
+    requires: A separate adapted tile and style pair with supported road classes.
+    style_only: Repeat casing and stroke groups by ascending os_level. Keep tunnels separate.
+    loss: Neither selected style reads this extension. No bridge, OMT level, layer or absolute elevation inferred.
+
+  - id: urban_landuse_candidate
+    evidence: [CW-027]
+    profile: withheld
+    status: blocked
+    route: C
+    source: {layer: urban_areas, geometry: Polygon}
+    loss: No residential distinction. A separate native urban backdrop would need an adaptation.
+  - id: ordinary_road_class
+    evidence: [CW-060, CW-062, CW-065, CW-067, CW-069, CW-071, CW-073, CW-074]
+    profile: withheld
+    status: unresolved
+    route: deferred
+    source: {layer: roads, geometry: LineString, type_in: [Primary, A Road, B Road, Minor, Local, Restricted, Guided Busway]}
+    loss: No defensible single class from type or number alone. Compare by native zoom and held-out area.
+  - id: boundary_tier
+    evidence: [CW-008, CW-009, CW-010, CW-109]
+    profile: withheld
+    status: unresolved
+    route: C
+    source: {layer: boundaries, geometry: LineString, type: National}
+    loss: A national line does not establish OMT admin_level, disputed status or maritime status.
+  - id: waterline_class
+    evidence: [CW-101, CW-102, CW-103, CW-119]
+    profile: withheld
+    status: unresolved
+    route: deferred
+    source: {layer: waterlines, geometry: LineString, type_in: [National, Regional, District, Local]}
+    loss: Review generic waterway linework. Do not convert MHW or MLW to streams or assign river by hierarchy.
+
+residual_priorities:
+  - Compare road hierarchy by type, number, matched segment and length across native zooms and held-out areas.
+  - Review levels at known crossings and counterexamples, including tunnel class loss and parallel carriageways.
+  - Validate road reference formatting and line placement, then compare shields, clipping and duplicates.
+  - Inspect polygon seams, park overlaps, class-specific label omissions and overzoom collisions.

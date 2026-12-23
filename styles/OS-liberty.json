@@ -1,0 +1,5113 @@
+{
+  "version": 8,
+  "name": "OS Open Zoomstack — Liberty adaptation",
+  "metadata": {
+    "map-translator:profile": "adapted_style",
+    "map-translator:purpose": "Liberty-inspired cartography over native OS Open Zoomstack MVT.",
+    "map-translator:liberty-revision": "006ea5796803ba2df4330888836cb0a8f17473b4",
+    "map-translator:liberty-source": "https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/styles/liberty/style.json",
+    "map-translator:liberty-licence": "Liberty code BSD 3-Clause and design CC BY 4.0; see the pinned upstream LICENSE.md.",
+    "map-translator:os-style-evidence-revision": "d23143b4a36435680eda99b4febb3187398f594f",
+    "map-translator:rules": "../rules/phase-2-mappings.yml",
+    "map-translator:limitations": [
+      "This is a native-source style adaptation, not an OpenMapTiles-compatible tile source.",
+      "Ambiguous road tiers are visual approximations and positive road levels are not bridge classifications.",
+      "Building extrusion is a nominal style convention, not measured height.",
+      "Ranks, IATA, access, surface, ramp, one-way and missing POI facts are not invented."
+    ]
+  },
+  "center": [
+    -0.125,
+    51.52
+  ],
+  "zoom": 13,
+  "sources": {
+    "zoomstack": {
+      "type": "vector",
+      "tiles": [
+        "http://127.0.0.1:3000/zoomstack/{z}/{x}/{y}"
+      ],
+      "minzoom": 0,
+      "maxzoom": 14,
+      "attribution": "Contains OS data © Crown copyright and database right 2026."
+    }
+  },
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sprite": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#f8f4f0"
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [],
+        "map-translator:note": "Liberty background retained without a data predicate."
+      }
+    },
+    {
+      "id": "sea",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sea",
+      "paint": {
+        "fill-color": "rgb(158,189,255)"
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-117"
+        ],
+        "map-translator:note": "World-covering sea foundation; kept below all land geometry."
+      }
+    },
+    {
+      "id": "urban-areas",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "urban_areas",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          "hsla(0,3%,85%,0.84)",
+          12,
+          "hsla(35,57%,88%,0.49)"
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-027"
+        ],
+        "map-translator:note": "Neutral urban backdrop only; no residential meaning is asserted."
+      }
+    },
+    {
+      "id": "foreshore",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "foreshore",
+      "paint": {
+        "fill-color": "rgba(247, 239, 195, 1)",
+        "fill-opacity": 0.55
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-111"
+        ],
+        "map-translator:note": "Liberty sand colour used for native foreshore geometry; sand is not inferred."
+      }
+    },
+    {
+      "id": "national-parks",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "national_parks",
+      "paint": {
+        "fill-color": "#d8e8c8",
+        "fill-opacity": 0.7,
+        "fill-outline-color": "rgba(95, 208, 100, 1)"
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-030"
+        ],
+        "map-translator:note": "National park polygons correspond directly to the target park purpose."
+      }
+    },
+    {
+      "id": "national-parks-outline",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "national_parks",
+      "paint": {
+        "line-color": "rgba(228, 241, 215, 1)",
+        "line-dasharray": [
+          1,
+          1.5
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-030"
+        ],
+        "map-translator:note": "Outline paired with the national park fill."
+      }
+    },
+    {
+      "id": "woodland",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "woodland",
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": "hsla(98,61%,72%,0.7)",
+        "fill-opacity": 0.4
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-021",
+          "CW-111"
+        ],
+        "map-translator:note": "Native woodland geometry shown with Liberty wood treatment."
+      }
+    },
+    {
+      "id": "public-parks",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Public Park Or Garden"
+      ],
+      "paint": {
+        "fill-color": "#d8e8c8",
+        "fill-opacity": 0.7,
+        "fill-outline-color": "rgba(95, 208, 100, 1)"
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-030"
+        ],
+        "map-translator:note": "Useful park depiction; protected-area equivalence is not asserted."
+      }
+    },
+    {
+      "id": "public-parks-outline",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Public Park Or Garden"
+      ],
+      "paint": {
+        "line-color": "rgba(228, 241, 215, 1)",
+        "line-dasharray": [
+          1,
+          1.5
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-030"
+        ],
+        "map-translator:note": "Outline paired with the provisional public-park depiction."
+      }
+    },
+    {
+      "id": "cemeteries",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Cemetery"
+      ],
+      "paint": {
+        "fill-color": "hsl(75,37%,81%)"
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-024",
+          "CW-112"
+        ],
+        "map-translator:note": "Exact observed cemetery category."
+      }
+    },
+    {
+      "id": "sports-and-recreation",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "filter": [
+        "match",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "Bowling Green",
+          "Golf Course",
+          "Other Sports Facility",
+          "Play Space",
+          "Playing Field",
+          "Tennis Court"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#DEE3CD"
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-026"
+        ],
+        "map-translator:note": "Broad recreation depiction; target pitch semantics are not asserted."
+      }
+    },
+    {
+      "id": "other-greenspaces",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "greenspaces",
+      "filter": [
+        "match",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "Allotments Or Community Growing Spaces",
+          "Religious Grounds"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": "rgba(176, 213, 154, 1)",
+        "fill-opacity": 0.3
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-023"
+        ],
+        "map-translator:note": "Native green-space geometry shown without assigning a target landcover class."
+      }
+    },
+    {
+      "id": "education-sites",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sites",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Education"
+      ],
+      "paint": {
+        "fill-color": "rgb(236,238,204)"
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-028"
+        ],
+        "map-translator:note": "Education is broader than school; Liberty colour is used only for depiction."
+      }
+    },
+    {
+      "id": "medical-sites",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "sites",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Medical Care"
+      ],
+      "paint": {
+        "fill-color": "#fde"
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-025"
+        ],
+        "map-translator:note": "Medical care is broader than hospital; Liberty colour is used only for depiction."
+      }
+    },
+    {
+      "id": "buildings-2d",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "buildings",
+      "minzoom": 13,
+      "maxzoom": 14,
+      "paint": {
+        "fill-color": "hsl(35,8%,85%)",
+        "fill-outline-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          "hsla(35,6%,79%,0.32)",
+          14,
+          "hsl(35,6%,79%)"
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-110"
+        ],
+        "map-translator:note": "Native building footprints; no use or height fields are inferred."
+      }
+    },
+    {
+      "id": "buildings-illustrative-3d",
+      "type": "fill-extrusion",
+      "source": "zoomstack",
+      "source-layer": "buildings",
+      "minzoom": 14,
+      "paint": {
+        "fill-extrusion-base": 0,
+        "fill-extrusion-color": "hsl(35,8%,85%)",
+        "fill-extrusion-height": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          15,
+          8
+        ],
+        "fill-extrusion-opacity": 0.8
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-015",
+          "CW-016",
+          "CW-110"
+        ],
+        "map-translator:note": "Nominal OS style convention: 0 m at z14 to 8 m at z15; not measured height."
+      }
+    },
+    {
+      "id": "contours",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "contours",
+      "minzoom": 10,
+      "paint": {
+        "line-color": "rgba(138, 119, 96, 0.35)",
+        "line-dasharray": [
+          1,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.25,
+          16,
+          0.7
+        ],
+        "line-opacity": 0.65
+      },
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "No Liberty contour equivalent; native contours use a subdued supplemental line."
+      }
+    },
+    {
+      "id": "rail",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnel"
+      ],
+      "paint": {
+        "line-color": "#bbb",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.4,
+          15,
+          0.75,
+          20,
+          2
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-066"
+        ],
+        "map-translator:note": "Broad rail family retained; service and transit distinctions are unavailable."
+      }
+    },
+    {
+      "id": "rail-hatching",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnel"
+      ],
+      "paint": {
+        "line-color": "#bbb",
+        "line-dasharray": [
+          0.2,
+          8
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15,
+          3,
+          20,
+          8
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-066"
+        ],
+        "map-translator:note": "Liberty hatching applied to the broad native rail family."
+      }
+    },
+    {
+      "id": "rail-tunnels",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnel"
+      ],
+      "paint": {
+        "line-color": "#bbb",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.4,
+          15,
+          0.75,
+          20,
+          2
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-058",
+          "CW-066"
+        ],
+        "map-translator:note": "Exact native Tunnel category."
+      }
+    },
+    {
+      "id": "rail-tunnels-hatching",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "rail",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnel"
+      ],
+      "paint": {
+        "line-color": "#bbb",
+        "line-dasharray": [
+          0.2,
+          8
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.4
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15,
+          3,
+          20,
+          8
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-058",
+          "CW-066"
+        ],
+        "map-translator:note": "Tunnel hatching for the exact native category."
+      }
+    },
+    {
+      "id": "road-tunnels",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "Tunnels"
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          11.5
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ],
+        "line-opacity": 0.75
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-058"
+        ],
+        "map-translator:note": "Tunnel fact is direct; ordinary road class is unavailable on these segments."
+      }
+    },
+    {
+      "id": "national-boundaries",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "boundaries",
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "National"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(248,1%,41%)",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          4,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1,
+          5,
+          1.2,
+          12,
+          3
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-008",
+          "CW-109"
+        ],
+        "map-translator:note": "National line shown with Liberty boundary treatment; admin level is not emitted."
+      }
+    },
+    {
+      "id": "roads-0-motorway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-primary-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-a-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-b-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-minor-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-local-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-restricted-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 0; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-0-guided-busway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway at relative drawing level 0; no OMT class is inferred."
+      }
+    },
+    {
+      "id": "roads-0-motorway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          "hsl(26,87%,62%)",
+          6,
+          "#fc8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-primary",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-a-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-b-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-minor",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-local",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-restricted",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 0; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-0-guided-busway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          0
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#8b6ea8",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway centreline at relative drawing level 0."
+      }
+    },
+    {
+      "id": "surface-water",
+      "type": "fill",
+      "source": "zoomstack",
+      "source-layer": "surfacewater",
+      "paint": {
+        "fill-color": "rgb(158,189,255)"
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-117"
+        ],
+        "map-translator:note": "Bounded surface water is promoted above ordinary level-0 geometry."
+      }
+    },
+    {
+      "id": "waterlines",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "waterlines",
+      "filter": [
+        "match",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "National",
+          "Regional",
+          "District",
+          "Local"
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#a0c8f0",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.3
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          20,
+          6
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-119"
+        ],
+        "map-translator:note": "Native water hierarchy lines shown without assigning river or stream class."
+      }
+    },
+    {
+      "id": "roads-1-motorway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-primary-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-a-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-b-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-minor-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-local-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-restricted-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 1; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-1-guided-busway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway at relative drawing level 1; no OMT class is inferred."
+      }
+    },
+    {
+      "id": "roads-1-motorway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          "hsl(26,87%,62%)",
+          6,
+          "#fc8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-primary",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-a-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-b-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-minor",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-local",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-restricted",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 1; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-1-guided-busway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          1
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#8b6ea8",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway centreline at relative drawing level 1."
+      }
+    },
+    {
+      "id": "roads-2-motorway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-primary-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.4,
+          6,
+          0.7,
+          7,
+          1.75,
+          20,
+          22
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-a-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-b-road-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9ac77",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          20,
+          17
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-minor-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-local-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-restricted-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 2; the Liberty tier is a visual approximation unless marked direct."
+      }
+    },
+    {
+      "id": "roads-2-guided-busway-casing",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cfcdca",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          12.5,
+          1
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          13,
+          1,
+          14,
+          4,
+          20,
+          20
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway at relative drawing level 2; no OMT class is inferred."
+      }
+    },
+    {
+      "id": "roads-2-motorway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          "hsl(26,87%,62%)",
+          6,
+          "#fc8"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-061",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Motorway at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-primary",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Primary"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0,
+          7,
+          1,
+          20,
+          18
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-065",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Primary at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-a-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "A Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-069",
+          "CW-057"
+        ],
+        "map-translator:note": "Native A Road at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-b-road",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "B Road"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fea",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          6.5,
+          0,
+          8,
+          0.5,
+          20,
+          13
+        ]
+      },
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-067",
+          "CW-057"
+        ],
+        "map-translator:note": "Native B Road at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-minor",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Minor at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-local",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Local"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 12,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Local at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-restricted",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Restricted"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 14,
+      "metadata": {
+        "map-translator:correlation": "ambiguous",
+        "map-translator:evidence": [
+          "CW-060",
+          "CW-062",
+          "CW-057"
+        ],
+        "map-translator:note": "Native Restricted at relative drawing level 2; positive level is not classified as a bridge."
+      }
+    },
+    {
+      "id": "roads-2-guided-busway",
+      "type": "line",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "level"
+          ],
+          2
+        ],
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Guided Busway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#8b6ea8",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          14,
+          2.5,
+          20,
+          18
+        ]
+      },
+      "minzoom": 11,
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native Guided Busway centreline at relative drawing level 2."
+      }
+    },
+    {
+      "id": "major-road-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 12.2,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Motorway",
+            "Primary",
+            "A Road",
+            "B Road"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-rotation-alignment": "map",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          12,
+          14,
+          13
+        ]
+      },
+      "paint": {
+        "text-color": "#666",
+        "text-halo-blur": 0.5,
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-087",
+          "CW-116"
+        ],
+        "map-translator:note": "Native road names on fragmented source lines; duplicate placement remains possible."
+      }
+    },
+    {
+      "id": "minor-road-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Minor",
+            "Local",
+            "Restricted"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-rotation-alignment": "map",
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          12,
+          14,
+          13
+        ]
+      },
+      "paint": {
+        "text-color": "#666",
+        "text-halo-blur": 0.5,
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-087",
+          "CW-116"
+        ],
+        "map-translator:note": "Native minor/local names; source fragmentation may repeat labels."
+      }
+    },
+    {
+      "id": "road-references",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "roads",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Motorway",
+            "Primary",
+            "A Road",
+            "B Road"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "number"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "number"
+            ],
+            ""
+          ]
+        ],
+        [
+          "<=",
+          [
+            "length",
+            [
+              "get",
+              "number"
+            ]
+          ],
+          6
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "concat",
+          "road_",
+          [
+            "to-string",
+            [
+              "length",
+              [
+                "get",
+                "number"
+              ]
+            ]
+          ]
+        ],
+        "icon-rotation-alignment": "viewport",
+        "icon-size": 1,
+        "symbol-placement": [
+          "step",
+          [
+            "zoom"
+          ],
+          "point",
+          11,
+          "line"
+        ],
+        "symbol-spacing": 200,
+        "text-field": [
+          "get",
+          "number"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-rotation-alignment": "viewport",
+        "text-size": 10
+      },
+      "metadata": {
+        "map-translator:correlation": "cartographic_approximation",
+        "map-translator:evidence": [
+          "CW-094",
+          "CW-095"
+        ],
+        "map-translator:note": "Uses native number directly; reference formatting and line placement remain provisional."
+      }
+    },
+    {
+      "id": "airports",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "airports",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ]
+      ],
+      "layout": {
+        "icon-image": "airport_11",
+        "icon-size": 1,
+        "text-anchor": "top",
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 9,
+        "text-offset": [
+          0,
+          0.6
+        ],
+        "text-optional": true,
+        "text-padding": 2,
+        "text-size": 12
+      },
+      "paint": {
+        "text-color": "#666",
+        "text-halo-blur": 0.5,
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "adapted_style",
+        "map-translator:evidence": [
+          "CW-001",
+          "CW-002"
+        ],
+        "map-translator:note": "Liberty normally requires IATA; native named airport points are shown by adaptation."
+      }
+    },
+    {
+      "id": "railway-stations",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "railwaystations",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Railway Station"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": "rail",
+        "icon-size": 0.7,
+        "text-anchor": "left",
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-max-width": 9,
+        "text-offset": [
+          0.9,
+          0
+        ],
+        "text-size": 12
+      },
+      "paint": {
+        "text-color": "#2e5a80",
+        "text-halo-blur": 0.5,
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "adapted_style",
+        "map-translator:evidence": [
+          "CW-045",
+          "CW-047"
+        ],
+        "map-translator:note": "Native station point shown without target POI rank."
+      }
+    },
+    {
+      "id": "water-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "type"
+          ],
+          "Water"
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.2,
+        "text-max-width": 5,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          10,
+          8,
+          14
+        ]
+      },
+      "paint": {
+        "text-color": "#495e91",
+        "text-halo-color": "rgba(255,255,255,0.7)",
+        "text-halo-width": 1.5
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-097",
+          "CW-118"
+        ],
+        "map-translator:note": "Native Water point names."
+      }
+    },
+    {
+      "id": "country-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Country"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-max-width": 6.25,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          9,
+          4,
+          17
+        ]
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-034",
+          "CW-038"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "capital-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 3,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Capital"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-image": [
+          "step",
+          [
+            "zoom"
+          ],
+          "circle_11_black",
+          9,
+          ""
+        ],
+        "icon-optional": false,
+        "icon-size": 0.5,
+        "text-anchor": "bottom",
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-max-width": 8,
+        "text-offset": [
+          0,
+          -0.2
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          12,
+          7,
+          14,
+          11,
+          20
+        ]
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-031",
+          "CW-038"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "city-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 3,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "City"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-image": [
+          "step",
+          [
+            "zoom"
+          ],
+          "circle_11_black",
+          9,
+          ""
+        ],
+        "icon-optional": false,
+        "icon-size": 0.4,
+        "text-anchor": "bottom",
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-offset": [
+          0,
+          -0.1
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          11,
+          7,
+          13,
+          11,
+          18
+        ]
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-032",
+          "CW-038"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "town-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Town"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-image": [
+          "step",
+          [
+            "zoom"
+          ],
+          "circle_11_black",
+          10,
+          ""
+        ],
+        "icon-optional": false,
+        "icon-size": 0.2,
+        "text-anchor": "bottom",
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          12,
+          11,
+          14
+        ]
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "direct",
+        "map-translator:evidence": [
+          "CW-036",
+          "CW-038"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "village-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Village",
+            "Hamlet"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-image": [
+          "step",
+          [
+            "zoom"
+          ],
+          "circle_11_black",
+          10,
+          ""
+        ],
+        "icon-optional": false,
+        "icon-size": 0.2,
+        "text-anchor": "bottom",
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-size": [
+          "interpolate",
+          [
+            "exponential",
+            1.2
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          10,
+          11,
+          12
+        ]
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-037",
+          "CW-038"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "small-settlement-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Small Settlements"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-040"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "suburban-area-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Suburban Area"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-040"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "national-park-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "National Park"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-030"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "greenspace-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Greenspace"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-040"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "site-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Sites"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-040"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "landform-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Landform"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "native_supplement",
+        "map-translator:evidence": [],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    },
+    {
+      "id": "woodland-names",
+      "type": "symbol",
+      "source": "zoomstack",
+      "source-layer": "names",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          [
+            "Woodland"
+          ],
+          true,
+          false
+        ],
+        [
+          "all",
+          [
+            "has",
+            "name1"
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "name1"
+            ],
+            ""
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name1"
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 9,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          12,
+          10
+        ],
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333",
+        "text-halo-blur": 1,
+        "text-halo-color": "#fff",
+        "text-halo-width": 1
+      },
+      "metadata": {
+        "map-translator:correlation": "conditional",
+        "map-translator:evidence": [
+          "CW-040"
+        ],
+        "map-translator:note": "Native name category shown without population rank or inferred aliases."
+      }
+    }
+  ]
+}

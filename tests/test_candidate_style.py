@@ -21,6 +21,22 @@ def load_styles():
 
 
 class CandidateStyleOrderTests(unittest.TestCase):
+    def test_html_offers_all_folder_styles_and_preserves_source_configuration(self):
+        html = (ROOT / "styles/os-candidate-coverage.html").read_text()
+        self.assertIn('<option value="os-candidate-coverage.json">', html)
+        self.assertIn('<option value="OS-liberty.json">', html)
+        self.assertIn("await fetch(requested)", html)
+        self.assertIn("next.sources.zoomstack=JSON.parse(JSON.stringify(zoomstackSource))", html)
+
+    def test_html_can_compare_native_liberty_with_a_synchronised_viewport(self):
+        html = (ROOT / "styles/os-candidate-coverage.html").read_text()
+        self.assertIn('type="checkbox" id="compare"', html)
+        self.assertIn('id="comparison-map"', html)
+        self.assertIn("style:'https://tiles.openfreemap.org/styles/liberty'", html)
+        self.assertIn("function synchroniseMaps(source,target)", html)
+        self.assertIn("map.on('move',()=>synchroniseMaps(map,comparisonMap))", html)
+        self.assertIn("comparisonMap.on('move',()=>synchroniseMaps(comparisonMap,map))", html)
+
     def test_surface_water_sits_above_ordinary_geometry(self):
         for style in load_styles():
             order = {layer["id"]: index for index, layer in enumerate(style["layers"])}

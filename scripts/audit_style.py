@@ -11,11 +11,14 @@ from pathlib import Path
 
 
 TOKEN = re.compile(r"\{([^{}]+)\}")
+CASING_SUFFIX = re.compile(r"[ _-]+casing$", re.IGNORECASE)
+INNER_SUFFIX = re.compile(r"[ _-]+(?:inner|centreline|fill)$", re.IGNORECASE)
 OPERATORS = {
     "!", "!=", "%", "*", "+", "-", "/", "<", "<=", "==", ">", ">=",
     "abs", "all", "any", "at", "boolean", "case", "coalesce", "concat",
     "downcase", "format", "get", "geometry-type", "has", "in", "index-of",
-    "interpolate", "let", "length", "literal", "match", "max", "min", "number",
+    "interpolate", "interpolate-hcl", "interpolate-lab", "let", "length", "literal",
+    "match", "max", "min", "number",
     "step", "string", "to-boolean", "to-color", "to-number", "to-string",
     "typeof", "upcase", "var", "within", "zoom",
 }
@@ -72,7 +75,7 @@ def _walk(value, path: str, impact: str, refs: list, operators: set, unsupported
         else:
             for i, child in enumerate(value):
                 _walk(child, f"{path}/{i}", impact, refs, operators, unsupported)
-    elif isinstance(value, str):
+    elif isinstance(value, str) and impact != "visibility":
         # Mapbox token substitution is valid only in style property strings.
         for match in TOKEN.finditer(value):
             _record(refs, match.group(1), "property_token", path, impact)
@@ -95,7 +98,9 @@ def _literal_domains(value, domains: dict, legacy_filter=False):
         for child in value.values():
             _literal_domains(child, domains, legacy_filter)
     elif isinstance(value, list) and value:
-        op = value[0]
+        op = value[0] if isinstance(value[0], str) else None
+        if op == "literal":
+            return
         if legacy_filter and op in LEGACY_COMPARISONS and len(value) > 2 and isinstance(value[1], str):
             for literal in value[2:]:
                 if isinstance(literal, (str, int, float, bool)) or literal is None:
@@ -103,7 +108,7 @@ def _literal_domains(value, domains: dict, legacy_filter=False):
         if op in {"==", "!=", "<", "<=", ">", ">=", "in", "!in"} and len(value) > 2:
             sides = [(value[1], value[2:]), (value[2], [value[1]])]
             for side, literals in sides:
-                if isinstance(side, list) and len(side) >= 2 and side[0] in {"get", "has"} and isinstance(side[1], str):
+                if isinstance(side, list) and len(side) >= 2 and side[0] in ("get", "has") and isinstance(side[1], str):
                     for literal in literals:
                         if isinstance(literal, (str, int, float, bool)) or literal is None:
                             domains[side[1]].add(json.dumps(literal, sort_keys=True))
@@ -114,8 +119,40 @@ def _literal_domains(value, domains: dict, legacy_filter=False):
                     for item in literal if isinstance(literal, list) else [literal]:
                         if isinstance(item, (str, int, float, bool)) or item is None:
                             domains[side[1]].add(json.dumps(item, sort_keys=True))
-        for child in value[1:]:
+        for child in value[1:] if op else value:
             _literal_domains(child, domains, legacy_filter)
+
+
+def _legacy_zoom_function(value) -> bool:
+    if not isinstance(value, dict) or "stops" not in value:
+        return False
+    stops = value["stops"]
+    if not isinstance(stops, list) or not stops:
+        return False
+    first_stop = stops[0]
+    return isinstance(first_stop, list) and len(first_stop) == 2 and (
+        "property" not in value or (isinstance(first_stop[0], dict) and "zoom" in first_stop[0])
+    )
+
+
+def _line_casing_pairs(layers: list) -> list:
+    # A shared stem, source and exact filter support a casing relationship.
+    lines_by_stem = defaultdict(list)
+    for layer in layers:
+        if layer["type"] == "line":
+            stem = INNER_SUFFIX.sub("", layer["id"])
+            lines_by_stem[stem].append(layer)
+    pairs = []
+    for casing in layers:
+        stem = CASING_SUFFIX.sub("", casing["id"])
+        if casing["type"] != "line" or stem == casing["id"]:
+            continue
+        for inner in lines_by_stem[stem]:
+            if inner["order"] > casing["order"] and all(
+                casing[key] == inner[key] for key in ("source", "source_layer", "filter")
+            ):
+                pairs.append({"casing_layer": casing["id"], "inner_layer": inner["id"]})
+    return pairs
 
 
 def audit(style: dict, name: str, upstream_url: str) -> dict:
@@ -124,6 +161,7 @@ def audit(style: dict, name: str, upstream_url: str) -> dict:
     for order, layer in enumerate(style.get("layers", [])):
         refs, operators, unsupported = [], set(), []
         domains = defaultdict(set)
+        zoom_expressions = []
         sections = {}
         for section in ("filter", "layout", "paint"):
             if section not in layer:
@@ -132,10 +170,11 @@ def audit(style: dict, name: str, upstream_url: str) -> dict:
             sections[section] = list(props)
             for prop, value in props.items():
                 path = f"/{section}/{prop}"
-                if section == "filter" and isinstance(value, list) and len(value) > 1 and isinstance(value[1], str) and value[0] in LEGACY_COMPARISONS:
-                    _legacy(value, path, refs)
-                else:
-                    _walk(value, path, _impact(section, prop), refs, operators, unsupported)
+                property_operators = set()
+                _walk(value, path, _impact(section, prop), refs, property_operators, unsupported)
+                operators.update(property_operators)
+                if "zoom" in property_operators or _legacy_zoom_function(value):
+                    zoom_expressions.append({"path": path, "expression": value})
                 _literal_domains(value, domains, section == "filter")
         source_layer = layer.get("source-layer")
         if source_layer:
@@ -150,6 +189,10 @@ def audit(style: dict, name: str, upstream_url: str) -> dict:
             "minzoom": layer.get("minzoom"), "maxzoom": layer.get("maxzoom"),
             "visibility": layer.get("layout", {}).get("visibility", "visible"),
             "sections": sections, "filter": layer.get("filter"),
+            "layout": layer.get("layout", {}), "paint": layer.get("paint", {}),
+            "zoom_expressions": zoom_expressions,
+            "geometry_references": [ref for ref in refs if ref["path"].startswith("/filter/")
+                                    and ref["field"] == "$type"],
             "property_references": refs, "operators": sorted(operators),
             "literal_domains": {k: [json.loads(v) for v in sorted(vals)] for k, vals in sorted(domains.items())},
             "unsupported_expressions": unsupported,
@@ -162,6 +205,7 @@ def audit(style: dict, name: str, upstream_url: str) -> dict:
         "sources": style.get("sources", {}), "glyphs": style.get("glyphs"),
         "sprite": style.get("sprite"), "imports": style.get("imports", []),
         "layers": layers,
+        "line_casing_pairs": _line_casing_pairs(layers),
         "source_layer_requirements": {
             k: {"layer_ids": v["layer_ids"], "fields": sorted(v["fields"]),
                 "literal_domains": {f: [json.loads(x) for x in sorted(vals)] for f, vals in sorted(v["values"].items())}}
@@ -173,17 +217,32 @@ def audit(style: dict, name: str, upstream_url: str) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--style", action="append", required=True, metavar="NAME=PATH")
-    parser.add_argument("--upstream-base", required=True, help="Pinned upstream directory URL")
+    parser.add_argument("--upstream-base", help="Pinned upstream directory for NAME/style.json")
+    parser.add_argument("--upstream-url", action="append", default=[], metavar="NAME=URL",
+                        help="Exact pinned upstream URL for a style")
     parser.add_argument("--retrieved-date", help="UTC retrieval date, YYYY-MM-DD")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    upstream_urls = {}
+    for spec in args.upstream_url:
+        name, sep, url = spec.partition("=")
+        if not sep or not name or not url or name in upstream_urls:
+            parser.error("--upstream-url must be NAME=URL with a unique name")
+        upstream_urls[name] = url
     styles = []
     for spec in args.style:
         name, sep, path = spec.partition("=")
         if not sep:
             parser.error("--style must be NAME=PATH")
-        styles.append(audit(json.loads(Path(path).read_text()), name,
-                            f"{args.upstream_base.rstrip('/')}/{name}/style.json"))
+        url = upstream_urls.get(name)
+        if url is None:
+            if args.upstream_base is None:
+                parser.error(f"provide --upstream-url for {name} or set --upstream-base")
+            url = f"{args.upstream_base.rstrip('/')}/{name}/style.json"
+        styles.append(audit(json.loads(Path(path).read_text()), name, url))
+    unused_urls = upstream_urls.keys() - {style["name"] for style in styles}
+    if unused_urls:
+        parser.error(f"--upstream-url names without --style: {', '.join(sorted(unused_urls))}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"retrieved_date": args.retrieved_date, "styles": styles},
                                       indent=2, ensure_ascii=False) + "\n")

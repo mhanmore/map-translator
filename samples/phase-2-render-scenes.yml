@@ -1,0 +1,79 @@
+schema_version: 1
+status: executable_manifest_pending_local_sources_and_renderer
+renderer:
+  engine: MapLibre GL
+  version: to_be_pinned_before_rendering
+  viewport: {width: 1280, height: 960, device_pixel_ratio: 1}
+  output_policy: generated_images_are_not_committed_by_default
+views:
+  - id: original_os
+    style: pinned_os_original
+    tiles: original_os_mbtiles
+  - id: native_diagnostic
+    style: ../styles/os-candidate-coverage.json
+    tiles: original_os_mbtiles
+  - id: translated_positron
+    style: pinned_openfreemap_positron_with_source_configuration_only
+    tiles: experimental_translated_mbtiles
+  - id: translated_liberty
+    style: pinned_openfreemap_liberty_with_source_configuration_only
+    tiles: experimental_translated_mbtiles
+scenes:
+  - id: urban_z6
+    sample: london_centre
+    centre_wgs84: [-0.125, 51.52]
+    zoom: 6
+    pitch: 0
+    bearing: 0
+    source_detail: native
+  - id: urban_z10
+    sample: london_centre
+    centre_wgs84: [-0.125, 51.52]
+    zoom: 10
+    pitch: 0
+    bearing: 0
+    source_detail: native
+  - id: urban_z14
+    sample: london_centre
+    centre_wgs84: [-0.125, 51.52]
+    zoom: 14
+    pitch: 0
+    bearing: 0
+    source_detail: native
+  - id: urban_overzoom_z16
+    sample: london_centre
+    centre_wgs84: [-0.125, 51.52]
+    zoom: 16
+    pitch: 0
+    bearing: 0
+    source_detail: overzoom_from_14
+  - id: urban_illustrative_pitch
+    sample: london_centre
+    centre_wgs84: [-0.125, 51.52]
+    zoom: 16
+    pitch: 45
+    bearing: 20
+    source_detail: overzoom_from_14
+    profile: illustrative_only
+  - id: rural_z14
+    sample: brecon_rural
+    centre_wgs84: [-3.465, 51.94]
+    zoom: 14
+    pitch: 0
+    bearing: 0
+    source_detail: native
+  - id: coastal_z14
+    sample: cornwall_coast
+    centre_wgs84: [-5.06, 50.125]
+    zoom: 14
+    pitch: 0
+    bearing: 0
+    source_detail: native
+checks:
+  - source_coverage_and_blank_areas
+  - water_and_land_order
+  - building_fill
+  - road_hierarchy_and_crossing_order
+  - tunnel_treatment
+  - label_presence_collision_and_seams
+  - strict_versus_illustrative_extrusion

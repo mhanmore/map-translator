@@ -1,4 +1,5 @@
 # Local source data, downloaded tiles and generated artefacts
+.DS_Store
 *.mbtiles
 *.pmtiles
 *.gpkg
