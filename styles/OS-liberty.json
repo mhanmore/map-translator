@@ -30,6 +30,11 @@
       "minzoom": 0,
       "maxzoom": 14,
       "attribution": "Contains OS data © Crown copyright and database right 2026."
+    },
+  "mapterhorn": {
+    "type": "raster-dem",
+    "url": "https://tiles.mapterhorn.com/tilejson.json",
+    "attribution": "Mapterhorn DEM"
     }
   },
   "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -306,6 +311,20 @@
           "CW-023"
         ],
         "map-translator:note": "Native green-space geometry shown without assigning a target landcover class."
+      }
+    },
+    {
+      "id": "terrain-hillshade",
+      "type": "hillshade",
+      "source": "mapterhorn",
+      "paint": {
+        "hillshade-method": "igor",
+        "hillshade-exaggeration": 1,
+        "hillshade-shadow-color": "rgba(89, 97, 107, 0.30)",
+        "hillshade-highlight-color": "rgba(255, 255, 255, 0.45)",
+        "hillshade-accent-color": "rgba(69, 69, 69, 0.05)",
+        "hillshade-illumination-direction": 315,
+        "hillshade-illumination-anchor": "map"
       }
     },
     {
