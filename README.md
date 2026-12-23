@@ -4,16 +4,16 @@
 
 Establish semantic and geometric equivalence between heterogeneous vector-map datasets, initially **OS Open Zoomstack** and the **OpenMapTiles schema used by OpenFreeMap**, then build reusable translators so MapLibre `style.json` designs can consume alternative datasets with minimal cartographic changes.
 
-The immediate application is a professional, restrained GB basemap for MapLibre, Martin-rendered raster tiles and QGIS analysis. The wider ambition is dataset-independent cartography: reuse an existing style while changing the underlying tile provider.
+The aim is dataset-independent cartography: reuse a style while changing the underlying tile provider. Initial validation will use publicly available datasets and representative geographical samples within their shared coverage. Potential consumers include MapLibre applications and tile services, with GIS integration as an optional interoperability test. The project is independent of any specific deployment, site or end-use application.
 
-**Status:** planning. Neither compatibility nor conversion has yet been proven.
+**Status:** research and specification. Neither compatibility nor conversion has yet been proven.
 
 ## Approach
 
 1. **Phase 1 — discovery and specification.** Pin the real upstream OS MVT schema, OpenMapTiles implementation and OpenFreeMap styles; inspect style expressions, source attribute coverage, zoom rules, licensing and actual sample tiles. Develop a documented, machine-readable candidate crosswalk and Phase 2 test plan. See [detailed Phase 1 proposal](docs/phase-1-proposal.md).
-2. **Phase 2 — empirical cross-matching.** Spatially compare corresponding features across representative GB locations, separating positional correspondence from semantic classification agreement. Test uncertain mappings and record counterexamples.
+2. **Phase 2 — empirical cross-matching.** Spatially compare corresponding features across representative locations within shared dataset coverage, separating positional correspondence from semantic classification agreement. Test uncertain mappings and record counterexamples.
 3. **Phase 3 — prototype translation.** Transform OS MVT tiles to an OpenMapTiles-compatible tile source using declarative mapping rules; validate a genuine OpenFreeMap style with only source/attribution/resource configuration changes.
-4. **Phase 4 — integration and regression.** Test multiple styles, zooms and areas; evaluate serving through Martin as vectors and rendered raster tiles, including QGIS.
+4. **Phase 4 — integration and regression.** Test multiple styles, zooms and areas; evaluate serving through Martin as vectors and rendered raster tiles, including optional desktop GIS integration.
 5. **Phase 5 — optional enrichment/scale.** Incorporate OS OpenMap Local and other licensed sources, with database joins and topology work only where justified; consider national processing afterwards.
 
 ## Key principles
@@ -23,7 +23,7 @@ The immediate application is a professional, restrained GB basemap for MapLibre,
 - Never invent missing geographical attributes; record absent, ambiguous and enrichment-only mappings explicitly.
 - Maintain provenance, source version, evidence, confidence and known losses for every mapping.
 - Keep transformation rules declarative and reusable across styles.
-- Prefer small, reproducible GB test areas before any national ETL.
+- Prefer small, reproducible test areas selected for dataset coverage and feature diversity before any large-scale ETL.
 - Keep OS attribution, style/asset licensing and OSM/ODbL considerations distinct.
 - Preserve the original source files and do not commit bulk third-party data.
 
@@ -35,13 +35,17 @@ The immediate application is a professional, restrained GB basemap for MapLibre,
 
 **C. Build a database-backed unified tile source** (PostGIS + Martin or equivalent): best for joins, topology and enriching missing classes, but more operational complexity.
 
-The final decision belongs to Phase 1 evidence; simple relabelling cannot solve source generalisation, missing features or labels that depend on unavailable data.
+The architecture decision will be based on Phase 1 evidence; simple relabelling cannot solve source generalisation, missing features or labels that depend on unavailable data.
 
 ## Phase 1 deliverable
 
 An evidence-backed mapping specification, style dependency audit, licensing register, source/sample manifest, technical architecture decision, and repeatable design for Phase 2 spatial matching. Phase 1 is **not** a production translator.
 
 Read the full [Phase 1 proposal](docs/phase-1-proposal.md).
+
+## Public repository policy
+
+Keep examples and test fixtures generic, reproducible and selected for technical coverage. Do not include personal or client information, external project identifiers, private paths, credentials or application-specific context. See [repository contribution instructions](AGENTS.md).
 
 ## Upstream references
 
