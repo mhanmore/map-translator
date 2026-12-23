@@ -42,7 +42,11 @@ The [architecture decision](architecture-decision.md) chooses tile-level MVT tra
 
 Acceptance measures must be derived after actual translated and comparison data exists. Report per-family structure and predicate coverage with denominators, and retain missing or uncertain cases. Road hierarchy, label ranking, POIs, transport stacking, zoom availability and absent property semantics are priority risks. A visually pleasing map is not evidence that these tests pass.
 
-## Open evidence gates and Phase 2 backlog
+## Subsequent refinement of the Phase 2 plan
+
+The original findings above remain the Phase 1 evidence record. Subsequent preliminary inspection of the pinned official OS stylesheet library established ordered road-level depictions (0, 1, 2), explicit tunnel styles and optional nominal building extrusions in Road and Outdoor. The [revised Phase 2 design](phase-2-matching-design.md) now audits OS and OMT styling intentions together, prioritises applicable and materially significant conditions, attempts bounded rendering before extensive matching, and reserves spatial validation for unresolved semantic questions. This does not establish that positive OS road levels always denote bridges or that the illustrative 8 m building height is a measured value. The original crosswalk counts and blocked statuses remain historical until reviewed during Phase 2.
+
+## Original Phase 1 evidence gates and Phase 2 backlog (superseded sequencing)
 
 1. Obtain a permitted OMT comparison source and record its release, licence and tile provenance. OpenFreeMap's [service terms](https://openfreemap.org/tos/) restrict automated collection; use a compliant small sample or a locally generated, appropriately licensed dataset.
 2. Test road hierarchy, bridge/tunnel/stacking and label segmentation first, then water/landcover/buildings, place/POI ranking and absent style fields. Retain contradictory and unmatched cases.
