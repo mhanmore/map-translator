@@ -11,8 +11,8 @@ The aim is dataset-independent cartography: reuse a style while changing the und
 ## Approach
 
 1. **Phase 1 — discovery and specification.** Pin the real upstream OS MVT schema, OpenMapTiles implementation and OpenFreeMap styles; inspect style expressions, source attribute coverage, zoom rules, licensing and actual sample tiles. Develop a documented, machine-readable candidate crosswalk and Phase 2 test plan. See [detailed Phase 1 proposal](docs/phase-1-proposal.md).
-2. **Phase 2 — empirical cross-matching.** Spatially compare corresponding features across representative locations within shared dataset coverage, separating positional correspondence from semantic classification agreement. Test uncertain mappings and record counterexamples.
-3. **Phase 3 — prototype translation.** Transform OS MVT tiles to an OpenMapTiles-compatible tile source using declarative mapping rules; validate a genuine OpenFreeMap style with only source/attribution/resource configuration changes.
+2. **Phase 2 — cartographic equivalence and targeted validation.** Audit original OS styles against the OpenFreeMap style contract, refine candidate rules by applicability and visual importance, run a bounded translation/render proof of concept, and spatially match only the remaining material semantic uncertainties. Keep illustrative depiction separate from genuine geographical attributes. See the [revised Phase 2 design](docs/phase-2-matching-design.md).
+3. **Phase 3 — repeatable translator.** Implement the production-quality OS MVT to OpenMapTiles-shaped translation pipeline using Phase 2 evidence-backed rules; validate unchanged styles with only source/attribution/resource configuration changes where feasible and report explicit limitations. National conversion remains optional.
 4. **Phase 4 — integration and regression.** Test multiple styles, zooms and areas; evaluate serving through Martin as vectors and rendered raster tiles, including optional desktop GIS integration.
 5. **Phase 5 — optional enrichment/scale.** Incorporate OS OpenMap Local and other licensed sources, with database joins and topology work only where justified; consider national processing afterwards.
 
@@ -39,7 +39,7 @@ The architecture decision will be based on Phase 1 evidence; simple relabelling 
 
 ## Phase 1 deliverable
 
-An evidence-backed mapping specification, style dependency audit, licensing register, source/sample manifest, technical architecture decision, and repeatable design for Phase 2 spatial matching. Phase 1 is **not** a production translator.
+An evidence-backed mapping specification, style dependency audit, licensing register, source/sample manifest, technical architecture decision, and repeatable design for Phase 2 cartographic and spatial validation. Phase 1 is **not** a production translator.
 
 Read the full [Phase 1 proposal](docs/phase-1-proposal.md).
 
