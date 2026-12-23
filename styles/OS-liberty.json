@@ -320,9 +320,9 @@
       "paint": {
         "hillshade-method": "igor",
         "hillshade-exaggeration": 1,
-        "hillshade-shadow-color": "rgba(89, 97, 107, 0.30)",
-        "hillshade-highlight-color": "rgba(255, 255, 255, 0.45)",
-        "hillshade-accent-color": "rgba(69, 69, 69, 0.05)",
+        "hillshade-shadow-color": "rgba(68, 76, 88, 0.42)",
+        "hillshade-highlight-color": "rgba(255, 255, 255, 0.65)",
+        "hillshade-accent-color": "rgba(28, 32, 38, 0.80)",
         "hillshade-illumination-direction": 315,
         "hillshade-illumination-anchor": "map"
       }
