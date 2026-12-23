@@ -85,7 +85,7 @@ Create `research/crosswalk.csv`, `research/omt-requirements.json`, `research/os-
 
 ## 5. Work package C — spatial sampling / Phase 2 design (High)
 
-Design 5–8 fixed GB sample locations covering dense urban transport, suburbs, rural roads/tracks, woodland and agricultural land, coast/foreshore, rail infrastructure, parks/POIs and at least one tile seam. Record WGS84 bounds, selection rationale, zoom/tile ranges, source releases and a modest download/byte budget. Include national/regional/street-scale zooms and distinguish source native zoom from overzoom.
+Design 5–8 fixed geographical samples within the shared coverage of the source and comparison datasets (Great Britain for the initial OS dataset). Select them exclusively for technical representativeness, independently of any external application, site or proposal, covering dense urban transport, suburbs, rural roads/tracks, woodland and agricultural land, coast/foreshore, rail infrastructure, parks/POIs and at least one tile seam. Record WGS84 bounds, selection rationale, zoom/tile ranges, source releases and a modest download/byte budget. Include national/regional/street-scale zooms and distinguish source native zoom from overzoom.
 
 Specify the Phase 2 algorithm in `docs/phase-2-matching-design.md`:
 
@@ -152,7 +152,7 @@ tests/
 .gitignore
 ```
 
-Only `README.md` and this proposal are being delivered now; **the rest are outputs to create by executing Phase 1**, not imaginary completed findings. Bulk MVT data, downloaded tiles, third-party fonts/sprites and temporary screenshots should stay outside Git unless their redistribution is confirmed and the assets are sufficiently small.
+The inventory, mapping, findings and test artefacts are **outputs to create by executing Phase 1**, not completed findings. Bulk MVT data, downloaded tiles, third-party fonts/sprites and temporary screenshots should stay outside Git unless their redistribution is confirmed and the assets are sufficiently small.
 
 ## 8. Execution order
 
@@ -177,7 +177,7 @@ Phase 1 is **complete only when**:
 - Read-only inventory scripts are reproducible and unit-tested; inaccessible real tiles are called out instead of fabricated.
 - A concise findings report identifies credible initial coverage, primary risks, prototype scope and a ready Phase 2 backlog.
 
-No numeric compatibility claim is legitimate without evidence. Phase 1 ends at a **reviewable specification**, not a fabricated appearance of working tiles.
+No numeric compatibility claim is legitimate without evidence. Phase 1 ends at a **reviewable specification**, with any unvalidated behaviour identified explicitly. Before completion, review every tracked file and staged change against the public repository policy in `AGENTS.md`.
 
 ## 10. Useful official starting points
 
